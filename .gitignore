@@ -1,0 +1,16 @@
+# Technosoft-uitvoer en tijdelijke bestanden
+Uitvoer/
+tmp/
+*.rww
+*.bak
+
+# Python-cache en virtuele omgevingen
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+
+# Lokale omgevingsvariabelen
+.env
+.env.*
+!.env.example
