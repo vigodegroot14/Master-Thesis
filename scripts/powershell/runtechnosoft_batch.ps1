@@ -1,15 +1,17 @@
-﻿# Importeer XML, sla op als RWW en exporteer alleen de geselecteerde mechanica-omhullendes naar XML.
+﻿# Verwerk tien gegenereerde model-XML-bestanden na elkaar.
 # Start vanuit een terminal met:
-# powershell.exe -NoProfile -ExecutionPolicy Bypass -File '.\runtechnosoft.ps1'
+# powershell.exe -NoProfile -ExecutionPolicy Bypass -File '.\scripts\powershell\runtechnosoft_batch.ps1'
 [CmdletBinding()]
 param(
-    [string]$TechnosoftExe = 'C:\Program Files (x86)\Technosoft Structural Analysis\Raamwerken V6\twrmw.exe'
+    [string]$TechnosoftExe = 'C:\Program Files (x86)\Technosoft Structural Analysis\Raamwerken V6\twrmw.exe',
+    [string]$InputDirectory
 )
 
 $totalTimer = [System.Diagnostics.Stopwatch]::StartNew()
 
 Set-StrictMode -Version Latest
 $ErrorActionPreference = 'Stop'
+$projectRoot = (Resolve-Path -LiteralPath (Join-Path $PSScriptRoot '..\..')).Path
 
 # Zoek uitsluitend het opgegeven dialoogvenster van het gestarte proces.
 # Rechtstreeks Ja activeren voorkomt dat Enter in een ander venster terechtkomt.
@@ -127,7 +129,7 @@ function Set-TechnosoftXmlSelection {
 }
 
 function Select-TechnosoftEnvelopes {
-    param([string]$ExportPath, [string]$InputPath)
+    param([string]$ExportPath, [string]$InputPath, [string]$BackupPath)
 
     $document = New-Object System.Xml.XmlDocument
     $document.PreserveWhitespace = $true
@@ -150,6 +152,9 @@ function Select-TechnosoftEnvelopes {
         if ($expected.Count -eq 0) { throw "Geen modelreferenties beschikbaar voor controle van $name" }
         foreach ($type in $types) {
             $rows = @($group.SelectNodes('*[@LoadCombinationType]') | Where-Object { $_.GetAttribute('LoadCombinationType') -eq $type })
+            if (@($rows | Where-Object { $_.GetAttribute('GeometricalAnalysis') -ne '1st order' }).Count -gt 0) {
+                throw "Geen eerste-orde-resultaten voor $name / $type in $ExportPath"
+            }
             $actual = @($rows | ForEach-Object { $_.GetAttribute($spec[0]) } | Sort-Object -Unique)
             if ($actual.Count -eq 0 -or @(Compare-Object $expected $actual).Count -gt 0) {
                 throw "Ontbrekende of afwijkende modelreferenties voor $name / $type in $ExportPath"
@@ -159,7 +164,7 @@ function Select-TechnosoftEnvelopes {
 
     # De commandoregel kan meer exporteren dan de opgeslagen schermselectie.
     # Bewaar de onbewerkte export en selecteer expliciet de gevraagde resultaten.
-    Copy-Item -LiteralPath $ExportPath -Destination ($ExportPath + '.onbewerkt.bak') -ErrorAction Stop
+    Copy-Item -LiteralPath $ExportPath -Destination $BackupPath -ErrorAction Stop
     foreach ($group in @($document.DocumentElement.SelectNodes('*'))) {
         if ($group.Name -eq 'BasicData') { continue }
         if (-not $groups.Contains($group.Name)) {
@@ -197,58 +202,104 @@ try {
         throw 'Sluit Raamwerken eerst, zodat deze verwerking een eigen sessie kan starten.'
     }
 
-    # Gebruik uitsluitend het gekozen invoermodel naast dit script.
-    $inputPath = Join-Path $PSScriptRoot 'Data Generation2.xml'
-    if (-not (Test-Path -LiteralPath $inputPath -PathType Leaf)) {
-        throw "Invoerbestand niet gevonden: $inputPath"
+    # Kies expliciet een batchmap of standaard de nieuwste generatie.
+    if (-not $InputDirectory) {
+        $datasetRoot = Join-Path (Join-Path $projectRoot 'Uitvoer') 'invoermodellen'
+        $batch = Get-ChildItem -LiteralPath $datasetRoot -Directory -ErrorAction Stop |
+            Sort-Object LastWriteTime -Descending | Select-Object -First 1
+        if ($null -eq $batch) { throw "Geen XML-batch gevonden in $datasetRoot" }
+        $InputDirectory = $batch.FullName
     }
-    $inputs = @(Get-Item -LiteralPath $inputPath)
+    if (-not (Test-Path -LiteralPath $InputDirectory -PathType Container)) {
+        throw "Invoermap niet gevonden: $InputDirectory"
+    }
+    $inputs = @(Get-ChildItem -LiteralPath $InputDirectory -Filter 'model_*.xml' -File | Sort-Object Name)
+    $expectedNames = @(1..10 | ForEach-Object { 'model_{0:0000}.xml' -f $_ })
+    if ($inputs.Count -ne 10 -or @(Compare-Object $expectedNames @($inputs.Name)).Count -gt 0) {
+        throw "Verwacht precies model_0001.xml t/m model_0010.xml in $InputDirectory"
+    }
     foreach ($inputFile in $inputs) {
         $document = [xml](Get-Content -LiteralPath $inputFile.FullName -Raw)
         if ($document.DocumentElement.Name -ne 'Technosoft_Structural_Analysis') {
             throw "Geen Technosoft-model: $($inputFile.Name)"
         }
+        $general = $document.SelectSingleNode('/Technosoft_Structural_Analysis/GeneralData/General')
+        if ($null -eq $general -or $general.GetAttribute('AnalysisType') -notin @('0', 'FirstOrder') -or
+            $null -ne $document.SelectSingleNode('/Technosoft_Structural_Analysis/CalculationData')) {
+            throw "Model is niet de gecontroleerde eerste-orde-invoer: $($inputFile.Name)"
+        }
     }
 
     # Eigen uitvoermap per run voorkomt dat een export de bron-XML overschrijft.
     $runName = (Get-Date -Format 'yyyyMMdd-HHmmss-fff') + '-' + [guid]::NewGuid().ToString('N').Substring(0,6)
-    $outputDirectory = Join-Path (Join-Path $PSScriptRoot 'Uitvoer') $runName
+    $berekeningenDirectory = Join-Path (Join-Path $projectRoot 'Uitvoer') 'berekeningen'
+    $null = New-Item -ItemType Directory -Path $berekeningenDirectory -Force
+    $outputDirectory = Join-Path $berekeningenDirectory $runName
     $null = New-Item -ItemType Directory -Path $outputDirectory
+    $mechanicaDirectory = Join-Path $outputDirectory 'mechanica_xml'
+    $rwwDirectory = Join-Path $outputDirectory 'rww'
+    $backupDirectory = Join-Path $outputDirectory 'backups'
+    foreach ($directory in @($mechanicaDirectory, $rwwDirectory, $backupDirectory)) {
+        $null = New-Item -ItemType Directory -Path $directory
+    }
     Write-Host "Uitvoermap: $outputDirectory"
+    $parametersPath = Join-Path $InputDirectory 'parameters.csv'
+    if (Test-Path -LiteralPath $parametersPath -PathType Leaf) {
+        Copy-Item -LiteralPath $parametersPath -Destination (Join-Path $outputDirectory 'parameters.csv')
+    }
     $settingsPath = Join-Path $env:APPDATA 'Technosoft Structural Analysis\Raamwerken V6\twrmw.xml'
-    Set-TechnosoftXmlSelection -SettingsPath $settingsPath -BackupPath (Join-Path $outputDirectory 'twrmw.xml.voor-export.bak')
+    Set-TechnosoftXmlSelection -SettingsPath $settingsPath -BackupPath (Join-Path $backupDirectory 'twrmw.xml.voor-export.bak')
     Write-Host 'XML-export: alleen mechanica-omhullendes, met knoopverplaatsingen, reacties en staafkrachten/-verplaatsingen.'
     Write-Host 'Herinitialisatie wordt automatisch met Ja bevestigd. Andere meldingen moet je zelf bevestigen. Als Raamwerken open blijft, sluit het na de bewerking om door te gaan.'
 
+    $results = New-Object System.Collections.Generic.List[object]
     foreach ($inputFile in $inputs) {
-        $rwwFile = Join-Path $outputDirectory ($inputFile.BaseName + '.rww')
-        $exportFile = Join-Path $outputDirectory ($inputFile.BaseName + '_mechanics.xml')
-        Write-Host "Importeren, opslaan en mechanicaresultaten exporteren: $($inputFile.Name)"
-        $beforeExport = Get-Date
-        # Importeer de bron-XML en maak beide bestanden in dezelfde Technosoft-sessie.
-        $technosoftExitCode = Invoke-Technosoft -Arguments @(
-            ('"' + $inputFile.FullName + '"'),
-            '/saveas', ('"' + $rwwFile + '"'),
-            '/xml_mechanics', ('"' + $exportFile + '"')
-        ) -WorkingDirectory $outputDirectory
-        if (-not (Test-Path -LiteralPath $rwwFile -PathType Leaf)) {
-            throw "Import/opslag heeft geen RWW-bestand opgeleverd: $rwwFile"
-        }
-        if ((Get-Item -LiteralPath $rwwFile).Length -eq 0) { throw "Leeg RWW-bestand: $rwwFile" }
+        $rwwFile = Join-Path $rwwDirectory ($inputFile.BaseName + '.rww')
+        $exportFile = Join-Path $mechanicaDirectory ($inputFile.BaseName + '_mechanics.xml')
+        $rawBackup = Join-Path $backupDirectory ($inputFile.BaseName + '_mechanics.xml.onbewerkt.bak')
+        Write-Host "[$($results.Count + 1)/$($inputs.Count)] Importeren en berekenen: $($inputFile.Name)"
+        try {
+            $beforeExport = Get-Date
+            $technosoftExitCode = Invoke-Technosoft -Arguments @(
+                ('"' + $inputFile.FullName + '"'),
+                '/saveas', ('"' + $rwwFile + '"'),
+                '/xml_mechanics', ('"' + $exportFile + '"')
+            ) -WorkingDirectory $outputDirectory
 
-        if (-not (Test-Path -LiteralPath $exportFile -PathType Leaf)) {
-            throw "Geen mechanica-XML gevonden: $exportFile. Controleer de exportmelding in Technosoft."
+            if (-not (Test-Path -LiteralPath $rwwFile -PathType Leaf) -or
+                (Get-Item -LiteralPath $rwwFile).Length -eq 0) {
+                throw "Geen gevuld RWW-bestand: $rwwFile"
+            }
+            if (-not (Test-Path -LiteralPath $exportFile -PathType Leaf)) {
+                throw "Geen mechanica-XML: $exportFile"
+            }
+            $export = Get-Item -LiteralPath $exportFile
+            if ($export.Length -eq 0 -or $export.LastWriteTime -lt $beforeExport.AddSeconds(-2)) {
+                throw "Geen nieuwe, gevulde mechanica-XML: $exportFile"
+            }
+            Select-TechnosoftEnvelopes -ExportPath $exportFile -InputPath $inputFile.FullName -BackupPath $rawBackup
+            if ($technosoftExitCode -eq 1) {
+                Write-Warning "Technosoft gaf afsluitcode 1 voor $($inputFile.Name); uitvoer is aanwezig en gecontroleerd."
+            }
+            $results.Add([pscustomobject]@{
+                Model = $inputFile.BaseName; Status = 'geslaagd'; ExitCode = $technosoftExitCode
+                Fout = ''; RWW = $rwwFile; MechanicsXML = $exportFile
+            })
+            Write-Host "Klaar: $($inputFile.BaseName)" -ForegroundColor Green
+        } catch {
+            $message = $_.Exception.Message
+            Write-Warning "Mislukt: $($inputFile.BaseName): $message"
+            $results.Add([pscustomobject]@{
+                Model = $inputFile.BaseName; Status = 'mislukt'; ExitCode = ''
+                Fout = $message; RWW = $rwwFile; MechanicsXML = $exportFile
+            })
         }
-        $export = Get-Item -LiteralPath $exportFile
-        if ($export.Length -eq 0 -or $export.LastWriteTime -lt $beforeExport.AddSeconds(-2)) {
-            throw "Geen nieuwe, gevulde mechanica-XML gevonden: $exportFile"
-        }
-        Select-TechnosoftEnvelopes -ExportPath $exportFile -InputPath $inputFile.FullName
-        if ($technosoftExitCode -eq 1) {
-            Write-Warning 'Technosoft gaf afsluitcode 1. RWW en XML zijn aangemaakt; de gevraagde omhullendes bevatten alle verwachte knopen, staven en steunpunten. De betekenis van afsluitcode 1 is niet vastgesteld; dit is geen controle van de rekenkundige juistheid.'
-        }
-        Write-Host "Mechanica-XML: $exportFile"
     }
+    $statusPath = Join-Path $outputDirectory 'batch_status.csv'
+    $results | Export-Csv -LiteralPath $statusPath -NoTypeInformation -Encoding UTF8
+    $failed = @($results | Where-Object { $_.Status -eq 'mislukt' })
+    Write-Host "Batchstatus: $statusPath"
+    if ($failed.Count -gt 0) { throw "$($failed.Count) van $($inputs.Count) modellen mislukt. Zie batch_status.csv." }
     Write-Host "Klaar. Bestanden staan in: $outputDirectory" -ForegroundColor Green
 } catch {
     Write-Error -Message $_.Exception.Message -ErrorAction Continue

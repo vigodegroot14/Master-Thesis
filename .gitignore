@@ -1,5 +1,6 @@
 # Technosoft-uitvoer en tijdelijke bestanden
 Uitvoer/
+voorbeeld/resultaten/
 tmp/
 *.rww
 *.bak

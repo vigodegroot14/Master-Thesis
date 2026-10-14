@@ -5,8 +5,7 @@
 		<Basic/>
 	</BasicData>
 	<GeneralData>
-		<General File="C:\Users\20193368\OneDrive - TU Eindhoven\Documenten\Afstuderen\Technosoft Data Generation\Data Generation.rww" Project="" Description="" Dimensions="kN;m;rad  (tenzij anders aangegeven)" Date="30/09/2026" CalculationType="Mechanics" Standard="EcNl" ExistingBuilding="New" PriorTo2003="After" AlterationRejection="Alteration" ProjectNr="" Client="" Engineer="" AnalysisType="SecondOrder"/>
-		<General/>
+		<General File="C:\Users\20193368\OneDrive - TU Eindhoven\Documenten\Afstuderen\Technosoft Data Generation\Data Generation.rww" Project="" Description="" Dimensions="kN;m;rad  (tenzij anders aangegeven)" Date="30/09/2026" CalculationType="Mechanics" Standard="EcNl" ExistingBuilding="New" PriorTo2003="After" AlterationRejection="Alteration" ProjectNr="" Client="" Engineer="" AnalysisType="0"/>
 	</GeneralData>
 	<GridLines>
 		<GridLine ID="1" Description="A" Xpositie="0." Zstart="0." Zend="12."/>
@@ -178,10 +177,6 @@
 		<SnowLoads CharacteristicSnowLoad="0.7" AutomaticCalculationOfSnowLoadByReturnPeriod="Yes" CharacteristicSnowLoadByReturnPeriod="0.699995"/>
 		<SnowLoads/>
 	</LoadGeneratorSnowLoadsParameters>
-	<CalculationData>
-		<Calculation MaximumSectionLengthColumnsAndWalls="0.5" MaximumSectionLengthBeamsAndFloors="0.5" ConvergenceCoefficientIterationProcess="2." MaximumNumberIterations="50" MaximumXDisplacementDuringIterationProcess="0.5" MaximumZDisplacementDuringIterationProcess="0.25" AnalysisTypeSLS="FirstOrder" UseSelfWeightOfTensionBarsInCalculation="Yes" RemoveTensionBarsUnderCompression="Always"/>
-		<Calculation/>
-	</CalculationData>
 	<Imperfections>
 		<Imperfection Apply="No" GlobalSway="0.005" RelativeLocalBow="0."/>
 		<Imperfection/>
