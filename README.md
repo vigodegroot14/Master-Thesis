@@ -2,6 +2,8 @@
 
 Dit project maakt tien varianten van een raamwerk, berekent ze met Technosoft Raamwerken en exporteert de momenten en dwarskrachten naar afbeeldingen en een dataset. Voer de opdrachten hieronder uit vanuit de projectmap.
 
+Voor de zelfstandige workflow met 100 modellen en automatisch hervatten: zie [Dataset_100_modellen](Dataset_100_modellen/README.md). De stappen hieronder blijven het bestaande werkproces voor tien modellen beschrijven.
+
 ## Mappen
 
 - `bronbestanden/basis_raamwerk.xml`: basismodel voor de batchgenerator.

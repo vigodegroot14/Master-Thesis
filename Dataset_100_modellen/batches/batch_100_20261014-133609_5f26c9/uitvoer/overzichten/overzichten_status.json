@@ -1,0 +1,20 @@
+{
+  "signature": {
+    "csv": "ca04fb491202fa0a1cf57ba7cb7f787f157ce5449878aa5e1fd9e720abc43b45",
+    "script": "4294176aac2d95d3d72aa954cb41108cdf40c6a7e33c9ef24966cb1607996b46",
+    "page_size": 10,
+    "dpi": 220
+  },
+  "files": {
+    "segment_dataset_overzicht_001.png": "f8793ffdb88755db747bbb3df8e5cd547e33f6e9a58632da7874e73cb43105ee",
+    "segment_dataset_overzicht_002.png": "36e0661e9dc9df13c4f431da496a8ae4f766f66a0d9fb7326d545aed352fbb5a",
+    "segment_dataset_overzicht_003.png": "1c1383a69ea5e08575a0d137501823c406fcf750e18006142c2f126faa17051d",
+    "segment_dataset_overzicht_004.png": "e882b76de7aca9e55dc2324b8e460d4c7157954f77f9f34fa562206a275c0fdb",
+    "segment_dataset_overzicht_005.png": "60b86df8cac2dcc9d134a02e15b6eb1ce543eb93867d0f2c9a6217fa008ca36f",
+    "segment_dataset_overzicht_006.png": "5e8c18e23df908bf701e555d6d82b9e8950edd42fb0d6a5bc03ad892a866eea1",
+    "segment_dataset_overzicht_007.png": "267bbbd1acfa0935e3150ddd65c1195bb5c541165a742e86686db798426057e3",
+    "segment_dataset_overzicht_008.png": "2ff4b875cae2690f94531314c437ac85287251085cef81349563beaa93fe0641",
+    "segment_dataset_overzicht_009.png": "d3ddb6e35f7d59bdecd0699cb4cf2f6eb3d39481c1f8e6da1adba4c92366b227",
+    "segment_dataset_overzicht_010.png": "916dcd667c80ce24af79305135beafc7c13a712761cf32bf0f5c32b70f1f668d"
+  }
+}

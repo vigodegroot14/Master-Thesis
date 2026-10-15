@@ -1,0 +1,184 @@
+<?xml version="1.0" encoding="UTF-8" standalone="yes" ?>
+<Technosoft_Structural_Analysis>
+	<BasicData>
+		<Basic Program="twrmw" FileVersion="6.15" ProgramVersion="6.85" TemplateFileName="C:\Users\20193368\OneDrive - TU Eindhoven\Documenten\Afstuderen\Technosoft Data Generation\Data Generation.rww" XMLReadCode="Replace" Date="2026-10-05" Time="12:08.14"/>
+		<Basic/>
+	</BasicData>
+	<GeneralData>
+		<General File="C:\Users\20193368\OneDrive - TU Eindhoven\Documenten\Afstuderen\Technosoft Data Generation\Data Generation.rww" Project="" Description="" Dimensions="kN;m;rad  (tenzij anders aangegeven)" Date="30/09/2026" CalculationType="Mechanics" Standard="EcNl" ExistingBuilding="New" PriorTo2003="After" AlterationRejection="Alteration" ProjectNr="" Client="" Engineer="" AnalysisType="0"/>
+	</GeneralData>
+	<GridLines>
+		<GridLine ID="1" Description="A" Xpositie="0." Zstart="0." Zend="12."/>
+		<GridLine ID="2" Description="B" Xpositie="6." Zstart="0." Zend="12."/>
+		<GridLine ID="3" Description="C" Xpositie="12." Zstart="0." Zend="12."/>
+		<GridLine ID="4" Description="D" Xpositie="18." Zstart="0." Zend="12."/>
+		<GridLine ID="5" Description="E" Xpositie="24." Zstart="0." Zend="12."/>
+		<GridLine ID="6" Description="F" Xpositie="30." Zstart="0." Zend="12."/>
+	</GridLines>
+	<LevelLines>
+		<LevelLine ID="1" Level="0." Xstart="0." Xend="30."/>
+		<LevelLine ID="2" Level="3." Xstart="0." Xend="30."/>
+		<LevelLine ID="3" Level="6." Xstart="0." Xend="30."/>
+		<LevelLine ID="4" Level="9." Xstart="0." Xend="30."/>
+		<LevelLine ID="5" Level="12." Xstart="0." Xend="30."/>
+	</LevelLines>
+	<Materials>
+		<Material ID="1" Description="C30/37"/>
+		<Material/>
+	</Materials>
+	<Sections>
+		<Section ID="1" Description="B*H 400*400" Height="0.4" Width="0.4" Area="0.16" Torsion="0.003605" InertiaY="0.002133" ShearDeformationY="0." ThicknessFlange="0." ThicknessWeb="0." RootRadius="0." NeutralAxisVertical="0.2" MaterialID="1" BarType="Normal" AreaWeightCalculation="0.16" Interface="Smooth"/>
+		<Section ID="2" Description="B*H 400*300" Height="0.3" Width="0.4" Area="0.12" Torsion="0.001979" InertiaY="0.0009" ShearDeformationY="0." ThicknessFlange="0." ThicknessWeb="0." RootRadius="0." NeutralAxisVertical="0.15" MaterialID="1" BarType="Normal" AreaWeightCalculation="0.12" Interface="Smooth"/>
+		<Section ID="3" Description="B*H 300*600" Height="0.6" Width="0.3" Area="0.18" Torsion="0.003734" InertiaY="0.0054" ShearDeformationY="0." ThicknessFlange="0." ThicknessWeb="0." RootRadius="0." NeutralAxisVertical="0.3" MaterialID="1" BarType="Normal" AreaWeightCalculation="0.18" Interface="Smooth"/>
+		<Section ID="4" Description="B*H 300*500" Height="0.5" Width="0.3" Area="0.15" Torsion="0.00285" InertiaY="0.003125" ShearDeformationY="0." ThicknessFlange="0." ThicknessWeb="0." RootRadius="0." NeutralAxisVertical="0.25" MaterialID="1" BarType="Normal" AreaWeightCalculation="0.15" Interface="Smooth"/>
+	</Sections>
+	<Nodes>
+		<Node ID="1" X="0." Z="0." SupportLCSAngle="0."/>
+		<Node ID="2" X="0." Z="3." SupportLCSAngle="0."/>
+		<Node ID="3" X="0." Z="6." SupportLCSAngle="0."/>
+		<Node ID="4" X="0." Z="9." SupportLCSAngle="0."/>
+		<Node ID="5" X="0." Z="12." SupportLCSAngle="0."/>
+		<Node ID="6" X="24." Z="0." SupportLCSAngle="0."/>
+		<Node ID="7" X="24." Z="3." SupportLCSAngle="0."/>
+		<Node ID="8" X="24." Z="6." SupportLCSAngle="0."/>
+		<Node ID="9" X="24." Z="9." SupportLCSAngle="0."/>
+		<Node ID="10" X="24." Z="12." SupportLCSAngle="0."/>
+		<Node ID="11" X="6." Z="0." SupportLCSAngle="0."/>
+		<Node ID="12" X="6." Z="3." SupportLCSAngle="0."/>
+		<Node ID="13" X="6." Z="6." SupportLCSAngle="0."/>
+		<Node ID="14" X="6." Z="9." SupportLCSAngle="0."/>
+		<Node ID="15" X="6." Z="12." SupportLCSAngle="0."/>
+		<Node ID="16" X="12." Z="0." SupportLCSAngle="0."/>
+		<Node ID="17" X="12." Z="3." SupportLCSAngle="0."/>
+		<Node ID="18" X="12." Z="6." SupportLCSAngle="0."/>
+		<Node ID="19" X="12." Z="9." SupportLCSAngle="0."/>
+		<Node ID="20" X="12." Z="12." SupportLCSAngle="0."/>
+		<Node ID="21" X="18." Z="0." SupportLCSAngle="0."/>
+		<Node ID="22" X="18." Z="3." SupportLCSAngle="0."/>
+		<Node ID="23" X="18." Z="6." SupportLCSAngle="0."/>
+		<Node ID="24" X="18." Z="9." SupportLCSAngle="0."/>
+		<Node ID="25" X="18." Z="12." SupportLCSAngle="0."/>
+		<Node ID="26" X="30." Z="0." SupportLCSAngle="0."/>
+		<Node ID="27" X="30." Z="3." SupportLCSAngle="0."/>
+		<Node ID="28" X="30." Z="6." SupportLCSAngle="0."/>
+		<Node ID="29" X="30." Z="9." SupportLCSAngle="0."/>
+		<Node ID="30" X="30." Z="12." SupportLCSAngle="0."/>
+	</Nodes>
+	<Bars>
+		<Bar ID="1" StartNodeID="1" EndNodeID="2" SectionID="1" ConnectionCodeStart="NDM" ConnectionCodeEnd="NDM"/>
+		<Bar ID="2" StartNodeID="2" EndNodeID="3" SectionID="1" ConnectionCodeStart="NDM" ConnectionCodeEnd="NDM"/>
+		<Bar ID="3" StartNodeID="3" EndNodeID="4" SectionID="1" ConnectionCodeStart="NDM" ConnectionCodeEnd="NDM"/>
+		<Bar ID="4" StartNodeID="4" EndNodeID="5" SectionID="1" ConnectionCodeStart="NDM" ConnectionCodeEnd="NDM"/>
+		<Bar ID="5" StartNodeID="6" EndNodeID="7" SectionID="2" ConnectionCodeStart="NDM" ConnectionCodeEnd="NDM"/>
+		<Bar ID="6" StartNodeID="7" EndNodeID="8" SectionID="2" ConnectionCodeStart="NDM" ConnectionCodeEnd="NDM"/>
+		<Bar ID="7" StartNodeID="8" EndNodeID="9" SectionID="2" ConnectionCodeStart="NDM" ConnectionCodeEnd="NDM"/>
+		<Bar ID="8" StartNodeID="9" EndNodeID="10" SectionID="2" ConnectionCodeStart="NDM" ConnectionCodeEnd="NDM"/>
+		<Bar ID="9" StartNodeID="11" EndNodeID="12" SectionID="2" ConnectionCodeStart="NDM" ConnectionCodeEnd="NDM"/>
+		<Bar ID="10" StartNodeID="12" EndNodeID="13" SectionID="2" ConnectionCodeStart="NDM" ConnectionCodeEnd="NDM"/>
+		<Bar ID="11" StartNodeID="13" EndNodeID="14" SectionID="2" ConnectionCodeStart="NDM" ConnectionCodeEnd="NDM"/>
+		<Bar ID="12" StartNodeID="14" EndNodeID="15" SectionID="2" ConnectionCodeStart="NDM" ConnectionCodeEnd="NDM"/>
+		<Bar ID="13" StartNodeID="16" EndNodeID="17" SectionID="2" ConnectionCodeStart="NDM" ConnectionCodeEnd="NDM"/>
+		<Bar ID="14" StartNodeID="17" EndNodeID="18" SectionID="2" ConnectionCodeStart="NDM" ConnectionCodeEnd="NDM"/>
+		<Bar ID="15" StartNodeID="18" EndNodeID="19" SectionID="2" ConnectionCodeStart="NDM" ConnectionCodeEnd="NDM"/>
+		<Bar ID="16" StartNodeID="19" EndNodeID="20" SectionID="2" ConnectionCodeStart="NDM" ConnectionCodeEnd="NDM"/>
+		<Bar ID="17" StartNodeID="21" EndNodeID="22" SectionID="2" ConnectionCodeStart="NDM" ConnectionCodeEnd="NDM"/>
+		<Bar ID="18" StartNodeID="22" EndNodeID="23" SectionID="2" ConnectionCodeStart="NDM" ConnectionCodeEnd="NDM"/>
+		<Bar ID="19" StartNodeID="23" EndNodeID="24" SectionID="2" ConnectionCodeStart="NDM" ConnectionCodeEnd="NDM"/>
+		<Bar ID="20" StartNodeID="24" EndNodeID="25" SectionID="2" ConnectionCodeStart="NDM" ConnectionCodeEnd="NDM"/>
+		<Bar ID="21" StartNodeID="2" EndNodeID="12" SectionID="3" ConnectionCodeStart="NDM" ConnectionCodeEnd="NDM"/>
+		<Bar ID="22" StartNodeID="12" EndNodeID="17" SectionID="3" ConnectionCodeStart="NDM" ConnectionCodeEnd="NDM"/>
+		<Bar ID="23" StartNodeID="17" EndNodeID="22" SectionID="3" ConnectionCodeStart="NDM" ConnectionCodeEnd="NDM"/>
+		<Bar ID="24" StartNodeID="22" EndNodeID="7" SectionID="3" ConnectionCodeStart="NDM" ConnectionCodeEnd="NDM"/>
+		<Bar ID="25" StartNodeID="3" EndNodeID="13" SectionID="3" ConnectionCodeStart="NDM" ConnectionCodeEnd="NDM"/>
+		<Bar ID="26" StartNodeID="13" EndNodeID="18" SectionID="3" ConnectionCodeStart="NDM" ConnectionCodeEnd="NDM"/>
+		<Bar ID="27" StartNodeID="18" EndNodeID="23" SectionID="3" ConnectionCodeStart="NDM" ConnectionCodeEnd="NDM"/>
+		<Bar ID="28" StartNodeID="23" EndNodeID="8" SectionID="3" ConnectionCodeStart="NDM" ConnectionCodeEnd="NDM"/>
+		<Bar ID="29" StartNodeID="4" EndNodeID="14" SectionID="3" ConnectionCodeStart="NDM" ConnectionCodeEnd="NDM"/>
+		<Bar ID="30" StartNodeID="14" EndNodeID="19" SectionID="3" ConnectionCodeStart="NDM" ConnectionCodeEnd="NDM"/>
+		<Bar ID="31" StartNodeID="19" EndNodeID="24" SectionID="3" ConnectionCodeStart="NDM" ConnectionCodeEnd="NDM"/>
+		<Bar ID="32" StartNodeID="24" EndNodeID="9" SectionID="3" ConnectionCodeStart="NDM" ConnectionCodeEnd="NDM"/>
+		<Bar ID="33" StartNodeID="5" EndNodeID="15" SectionID="4" ConnectionCodeStart="NDM" ConnectionCodeEnd="NDM"/>
+		<Bar ID="34" StartNodeID="15" EndNodeID="20" SectionID="4" ConnectionCodeStart="NDM" ConnectionCodeEnd="NDM"/>
+		<Bar ID="35" StartNodeID="20" EndNodeID="25" SectionID="4" ConnectionCodeStart="NDM" ConnectionCodeEnd="NDM"/>
+		<Bar ID="36" StartNodeID="25" EndNodeID="10" SectionID="4" ConnectionCodeStart="NDM" ConnectionCodeEnd="NDM"/>
+		<Bar ID="37" StartNodeID="26" EndNodeID="27" SectionID="1" ConnectionCodeStart="NDM" ConnectionCodeEnd="NDM"/>
+		<Bar ID="38" StartNodeID="27" EndNodeID="28" SectionID="1" ConnectionCodeStart="NDM" ConnectionCodeEnd="NDM"/>
+		<Bar ID="39" StartNodeID="28" EndNodeID="29" SectionID="1" ConnectionCodeStart="NDM" ConnectionCodeEnd="NDM"/>
+		<Bar ID="40" StartNodeID="29" EndNodeID="30" SectionID="1" ConnectionCodeStart="NDM" ConnectionCodeEnd="NDM"/>
+		<Bar ID="41" StartNodeID="7" EndNodeID="27" SectionID="3" ConnectionCodeStart="NDM" ConnectionCodeEnd="NDM"/>
+		<Bar ID="42" StartNodeID="8" EndNodeID="28" SectionID="3" ConnectionCodeStart="NDM" ConnectionCodeEnd="NDM"/>
+		<Bar ID="43" StartNodeID="9" EndNodeID="29" SectionID="3" ConnectionCodeStart="NDM" ConnectionCodeEnd="NDM"/>
+		<Bar ID="44" StartNodeID="10" EndNodeID="30" SectionID="4" ConnectionCodeStart="NDM" ConnectionCodeEnd="NDM"/>
+	</Bars>
+	<FixedSupports>
+		<FixedSupport ID="1" NodeID="1" DirectionXZR="111"/>
+		<FixedSupport ID="2" NodeID="2" DirectionXZR="100"/>
+		<FixedSupport ID="3" NodeID="3" DirectionXZR="100"/>
+		<FixedSupport ID="4" NodeID="4" DirectionXZR="100"/>
+		<FixedSupport ID="5" NodeID="5" DirectionXZR="100"/>
+		<FixedSupport ID="6" NodeID="6" DirectionXZR="111"/>
+		<FixedSupport ID="7" NodeID="11" DirectionXZR="111"/>
+		<FixedSupport ID="8" NodeID="16" DirectionXZR="111"/>
+		<FixedSupport ID="9" NodeID="21" DirectionXZR="111"/>
+		<FixedSupport ID="10" NodeID="26" DirectionXZR="111"/>
+	</FixedSupports>
+	<SpringSupports/>
+	<PrescribedTranslations/>
+	<Beddings/>
+	<LoadCases>
+		<LoadCase ID="1" Description="Permanente belasting" SelfWeightZ="-1." SelfWeightX="0." LoadCaseType="Permanent" LoadCategory="A" Psi0="0." Psi1="0." Psi2="0." PsiFactorsCoupling="PerLoad"/>
+		<LoadCase/>
+	</LoadCases>
+	<BarLoads>
+		<BarLoad ID="1" LoadCaseID="1" LoadID="1" BarID="33" Type="QZP" LoadStart="-20." LoadEnd="-20." DistanceStart="0." DistanceEnd="0." Psi0="0.4" Psi1="0.5" Psi2="0.3"/>
+		<BarLoad ID="2" LoadCaseID="1" LoadID="2" BarID="34" Type="QZP" LoadStart="-20." LoadEnd="-20." DistanceStart="0." DistanceEnd="0." Psi0="0.4" Psi1="0.5" Psi2="0.3"/>
+		<BarLoad ID="3" LoadCaseID="1" LoadID="3" BarID="35" Type="QZP" LoadStart="-20." LoadEnd="-20." DistanceStart="0." DistanceEnd="0." Psi0="0.4" Psi1="0.5" Psi2="0.3"/>
+		<BarLoad ID="4" LoadCaseID="1" LoadID="4" BarID="36" Type="QZP" LoadStart="-20." LoadEnd="-20." DistanceStart="0." DistanceEnd="0." Psi0="0.4" Psi1="0.5" Psi2="0.3"/>
+		<BarLoad ID="5" LoadCaseID="1" LoadID="5" BarID="29" Type="QZP" LoadStart="-25." LoadEnd="-25." DistanceStart="0." DistanceEnd="0." Psi0="0.4" Psi1="0.5" Psi2="0.3"/>
+		<BarLoad ID="6" LoadCaseID="1" LoadID="6" BarID="30" Type="QZP" LoadStart="-25." LoadEnd="-25." DistanceStart="0." DistanceEnd="0." Psi0="0.4" Psi1="0.5" Psi2="0.3"/>
+		<BarLoad ID="7" LoadCaseID="1" LoadID="7" BarID="31" Type="QZP" LoadStart="-25." LoadEnd="-25." DistanceStart="0." DistanceEnd="0." Psi0="0.4" Psi1="0.5" Psi2="0.3"/>
+		<BarLoad ID="8" LoadCaseID="1" LoadID="8" BarID="32" Type="QZP" LoadStart="-25." LoadEnd="-25." DistanceStart="0." DistanceEnd="0." Psi0="0.4" Psi1="0.5" Psi2="0.3"/>
+		<BarLoad ID="9" LoadCaseID="1" LoadID="9" BarID="25" Type="QZP" LoadStart="-25." LoadEnd="-25." DistanceStart="0." DistanceEnd="0." Psi0="0.4" Psi1="0.5" Psi2="0.3"/>
+		<BarLoad ID="10" LoadCaseID="1" LoadID="10" BarID="26" Type="QZP" LoadStart="-25." LoadEnd="-25." DistanceStart="0." DistanceEnd="0." Psi0="0.4" Psi1="0.5" Psi2="0.3"/>
+		<BarLoad ID="11" LoadCaseID="1" LoadID="11" BarID="27" Type="QZP" LoadStart="-25." LoadEnd="-25." DistanceStart="0." DistanceEnd="0." Psi0="0.4" Psi1="0.5" Psi2="0.3"/>
+		<BarLoad ID="12" LoadCaseID="1" LoadID="12" BarID="28" Type="QZP" LoadStart="-25." LoadEnd="-25." DistanceStart="0." DistanceEnd="0." Psi0="0.4" Psi1="0.5" Psi2="0.3"/>
+		<BarLoad ID="13" LoadCaseID="1" LoadID="13" BarID="21" Type="QZP" LoadStart="-25." LoadEnd="-25." DistanceStart="0." DistanceEnd="0." Psi0="0.4" Psi1="0.5" Psi2="0.3"/>
+		<BarLoad ID="14" LoadCaseID="1" LoadID="14" BarID="22" Type="QZP" LoadStart="-25." LoadEnd="-25." DistanceStart="0." DistanceEnd="0." Psi0="0.4" Psi1="0.5" Psi2="0.3"/>
+		<BarLoad ID="15" LoadCaseID="1" LoadID="15" BarID="23" Type="QZP" LoadStart="-25." LoadEnd="-25." DistanceStart="0." DistanceEnd="0." Psi0="0.4" Psi1="0.5" Psi2="0.3"/>
+		<BarLoad ID="16" LoadCaseID="1" LoadID="16" BarID="24" Type="QZP" LoadStart="-25." LoadEnd="-25." DistanceStart="0." DistanceEnd="0." Psi0="0.4" Psi1="0.5" Psi2="0.3"/>
+		<BarLoad ID="17" LoadCaseID="1" LoadID="17" BarID="41" Type="QZP" LoadStart="-25." LoadEnd="-25." DistanceStart="0." DistanceEnd="0." Psi0="0.4" Psi1="0.5" Psi2="0.3"/>
+		<BarLoad ID="18" LoadCaseID="1" LoadID="18" BarID="42" Type="QZP" LoadStart="-25." LoadEnd="-25." DistanceStart="0." DistanceEnd="0." Psi0="0.4" Psi1="0.5" Psi2="0.3"/>
+		<BarLoad ID="19" LoadCaseID="1" LoadID="19" BarID="43" Type="QZP" LoadStart="-25." LoadEnd="-25." DistanceStart="0." DistanceEnd="0." Psi0="0.4" Psi1="0.5" Psi2="0.3"/>
+		<BarLoad ID="20" LoadCaseID="1" LoadID="20" BarID="44" Type="QZP" LoadStart="-20." LoadEnd="-20." DistanceStart="0." DistanceEnd="0." Psi0="0.4" Psi1="0.5" Psi2="0.3"/>
+	</BarLoads>
+	<NodeLoads/>
+	<TemperatureLoads/>
+	<LoadCombinations>
+		<LoadCombination ID="1" Description="Sterkte" Type="Fundamental"/>
+		<LoadCombination/>
+	</LoadCombinations>
+	<LoadCombinationSets>
+		<LoadCombinationSet ID="1" LoadCombinationID="1" LoadCaseID="1" IntensityType="Permanent" Factor="1.2"/>
+		<LoadCombinationSet/>
+	</LoadCombinationSets>
+	<LoadGeneratorGeneralData>
+		<LoadGenerator ReliabilityClass="NormalSafety" ReferencePeriod="50" LoadGeneratorStatus="On" LoadWidth="6." BuildingHeight="12." LevelOfAdjacentTerrain="0." ImposedLoads="Yes" WindLoadsByWindFromLeft="No" WindLoadsByWindFromRight="No" WindLoadsByWindPerpendicularToFrame="No" SnowLoads="Yes" GroupALoadCombinations="No" GroupBLoadCombinations="Yes" GroupCLoadCombinations="No" FireLoadCombinations="No" AccidentalLoadCombinations="No" SeismicLoadCombinations="No" CharacteristicLoadCombinations="Yes" FrequentLoadCombinations="Yes" QuasiPermanentLoadCombinations="Yes" FavourableEffectOfPermanentLoads="Yes"/>
+		<LoadGenerator/>
+	</LoadGeneratorGeneralData>
+	<LoadGeneratorImposedLoadsParameters>
+		<ImposedLoads GeneralLoadCategory="C" LoadReductionBasedOnReferencePeriod="Yes" GenerateImposedPointLoads="Yes" SeparationWallsSelfWeight="0." LoadedUnloadedSituationsForSpans="Yes" LoadedUnloadedSituationsForStoreys="Yes" SituationsInFundamentalACombinations="Yes" SituationsInFundamentalBCombinations="Yes" SituationsInCharacteristicCombinations="Yes" SituationsInFrequentCombinations="Yes" SituationsInQuasiPermanentCombinations="Yes"/>
+		<ImposedLoads/>
+	</LoadGeneratorImposedLoadsParameters>
+	<LoadGeneratorWindLoadsParameters>
+		<WindLoads WindRegion="1" TerrainCategory="NonBuiltUpArea" BuildingDepth="0." FramePositionInBuilding="0." ConsiderLackOfCorrelationBetweenWindwardAndLeewardSides="No" OrographyFactorCoByWindFromLeft="1." OrographyFactorCoByWindFromRight="1." OrographyFactorCoByWindPerpendicularToFrame="1." FrictionCoefficientCfr="0.04" StructuralFactorCsCd="1." MultispanRoof="Yes" CanopyRoof="No" CanopyRoofBlockageByWindFromLeft="0." CanopyRoofBlockageByWindFromRight="0." CalculationOfInternalPressureCoefficientsBasedOnOpenings="No" OpeningsAreaOnLeftSide="0." OpeningsAreaOnRightSide="0." OpeningsAreaOnRearSide="0." OpeningsAreaOnFrontSide="0." InternalPressureReferenceHeightByWindFromLeft="0." InternalPressureReferenceHeightByWindFromRight="0." InternalPressureReferenceHeightByWindPerpendicularToFrame="0." PositiveInternalPressureCoefficientCpiByWindFromLeft="0.2" NegativeInternalPressureCoefficientCpiByWindFromLeft="-0.3" PositiveInternalPressureCoefficientCpiByWindFromRight="0.2" NegativeInternalPressureCoefficientCpiByWindFromRight="-0.3" PositiveInternalPressureCoefficientCpiByWindPerpendicularToFrame="0.2" NegativeInternalPressureCoefficientCpiByWindPerpendicularToFrame="-0.3"/>
+		<WindLoads/>
+	</LoadGeneratorWindLoadsParameters>
+	<LoadGeneratorSnowLoadsParameters>
+		<SnowLoads CharacteristicSnowLoad="0.7" AutomaticCalculationOfSnowLoadByReturnPeriod="Yes" CharacteristicSnowLoadByReturnPeriod="0.699995"/>
+		<SnowLoads/>
+	</LoadGeneratorSnowLoadsParameters>
+	<Imperfections>
+		<Imperfection Apply="No" GlobalSway="0.005" RelativeLocalBow="0."/>
+		<Imperfection/>
+	</Imperfections>
+</Technosoft_Structural_Analysis>
