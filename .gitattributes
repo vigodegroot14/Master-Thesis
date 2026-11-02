@@ -1,0 +1,7 @@
+# Deze bestanden worden met SHA-256 gekoppeld aan training en referentieberekeningen.
+# Bewaar de oorspronkelijke bytes, ook op systemen met andere regeleinden.
+Dataset_100_modellen/machine_learning/**/*.csv -text
+Dataset_100_modellen/machine_learning/**/*.xml -text
+*.joblib binary
+*.rww binary
+*.xlsx binary

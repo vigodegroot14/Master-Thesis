@@ -1,5 +1,15 @@
 # Dataset met 100 modellen
 
+## Onderdelen
+
+- [Machine learning](machine_learning/README.md): numerieke dataset, standaardisatie, training en voorspellingen.
+- [Modelresultaten](machine_learning/resultaten/): getraind netwerk, foutmaten, testvoorspellingen en leercurves.
+- [Uitleg en visualisaties](machine_learning/visualisatie/README.md): netwerkstructuur en trainingsproces.
+- [Parameteroverzicht](documentatie/README.md): bereiken en stapgroottes van de generator.
+- [Afstudeerplanning](../documentatie/planning/README.md).
+
+De rest van dit document beschrijft de Technosoft-workflow die de trainingsvoorbeelden levert.
+
 Zelfstandige kopie van de werkende workflow. Deze map bevat de bron-XML, alle scripts en de batches. De oorspronkelijke batch van tien en het losse voorbeeld blijven apart bestaan.
 
 ## Starten

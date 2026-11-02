@@ -15,3 +15,9 @@ venv/
 .env
 .env.*
 !.env.example
+
+# Tijdelijke werkbestanden voor documenten en geïnstalleerde dependencies
+/outputs/
+node_modules/
+~$*
+.calculation.lock

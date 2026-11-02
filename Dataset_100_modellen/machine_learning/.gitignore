@@ -1,0 +1,8 @@
+# Bewaar de gecontroleerde voorbeeldresultaten, maar geen sessiebackups.
+!controle_voorbeeld/uitvoer/
+controle_voorbeeld/uitvoer/*
+!controle_voorbeeld/uitvoer/mechanics_xml/
+!controle_voorbeeld/uitvoer/afbeeldingen/
+!controle_voorbeeld/uitvoer/rww/
+controle_voorbeeld/uitvoer/rww/*
+!controle_voorbeeld/uitvoer/rww/model_0001.rww

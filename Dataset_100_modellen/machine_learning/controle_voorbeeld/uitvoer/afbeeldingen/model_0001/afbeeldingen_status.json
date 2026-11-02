@@ -1,0 +1,15 @@
+{
+  "signature": {
+    "result": "04fa19abe0353b43022203453ed40aee1fc92a1682b4dbd2d554b3e58211c954",
+    "input": "286811ca81157d63bdaa2ee28af312958f47191d0741528900d0f8f3a6b020cb",
+    "script": "b1022e4b9c14e065c96434ccaef0dcc32d2f0c26446b7e4226f68e1b3c28fbd8",
+    "dpi": 200,
+    "uitslag": 0.65
+  },
+  "files": {
+    "volledig_raamwerk_momenten.png": "df91dafd674c32b7e3094a88032e0e63d8d598c4815362b4d0d9e066991ce5ff",
+    "volledig_raamwerk_dwarskrachten.png": "425eb22a51cf4e4b4b305ed8d926cf497711ddc0df3dff62508907714a77ae5b",
+    "segment_momenten.png": "f366e7ecd09ff17d1b4dc5e418f4ad042a9acecb2123576e3471f79988b2c533",
+    "segment_dwarskrachten.png": "acdc0835489db3c7a514d594b9b3634fb3840b3cbdb1abab42bb779aab7e0d8a"
+  }
+}

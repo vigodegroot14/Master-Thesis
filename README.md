@@ -1,4 +1,24 @@
-# Technosoft-dataset
+# Master Thesis: segmentmodellen voor betonnen raamwerken
+
+Dit project onderzoekt neurale netwerken die momenten en dwarskrachten van raamwerksegmenten voorspellen op basis van automatisch gegenereerde Technosoft-berekeningen. De huidige basis bestaat uit een dataset van 100 modellen en één getraind netwerk met architectuur 9–16–16–10. Het koppelen van dak-, midden- en funderingssegmenten aan complete raamwerken is een volgende onderzoeksstap.
+
+## Wegwijzer
+
+| Onderdeel | Locatie |
+|---|---|
+| Actieve workflow: 100 modellen genereren en berekenen | [Dataset_100_modellen](Dataset_100_modellen/README.md) |
+| ML-data, standaardisatie, training en voorspellen | [machine_learning](Dataset_100_modellen/machine_learning/README.md) |
+| Foutmaten en testvoorspellingen | [resultaten](Dataset_100_modellen/machine_learning/resultaten/) |
+| Netwerkdiagram en uitleg van het trainingsproces | [visualisaties](Dataset_100_modellen/machine_learning/visualisatie/README.md) |
+| Parameters en bereiken van de dataset | [datasetdocumentatie](Dataset_100_modellen/documentatie/README.md) |
+| Herziene afstudeerplanning | [planning](documentatie/planning/README.md) |
+| Oorspronkelijk voorbeeld met één model | [voorbeeld](voorbeeld/README.md) |
+
+Het huidige netwerk is een onderzoeksbaseline. De testfouten zijn nog aanzienlijk; één goed controlevoorbeeld bewijst geen algemene nauwkeurigheid. Architectuurvergelijking, gevoeligheidsanalyse en koppeling van segmenten zijn nog geen afgeronde resultaten.
+
+Scripts, de compacte ML-dataset, het opgeslagen netwerk, meetresultaten, uitlegfiguren en de definitieve planning worden bijgehouden. Tijdelijke uitvoer, lokale dependencies, caches en Technosoft-backups blijven lokaal. De eerder bijgehouden 100-modeldataset blijft beschikbaar onder `Dataset_100_modellen/batches/`.
+
+## Oorspronkelijke workflow met tien modellen
 
 Dit project maakt tien varianten van een raamwerk, berekent ze met Technosoft Raamwerken en exporteert de momenten en dwarskrachten naar afbeeldingen en een dataset. Voer de opdrachten hieronder uit vanuit de projectmap.
 

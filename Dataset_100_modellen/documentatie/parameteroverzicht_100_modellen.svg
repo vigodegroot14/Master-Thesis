@@ -1,0 +1,270 @@
+<?xml version="1.0" encoding="utf-8" standalone="no"?>
+<!DOCTYPE svg PUBLIC "-//W3C//DTD SVG 1.1//EN"
+  "http://www.w3.org/Graphics/SVG/1.1/DTD/svg11.dtd">
+<svg xmlns:xlink="http://www.w3.org/1999/xlink" width="1152pt" height="648pt" viewBox="0 0 1152 648" xmlns="http://www.w3.org/2000/svg" version="1.1">
+ <metadata>
+  <rdf:RDF xmlns:dc="http://purl.org/dc/elements/1.1/" xmlns:cc="http://creativecommons.org/ns#" xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#">
+   <cc:Work>
+    <dc:type rdf:resource="http://purl.org/dc/dcmitype/StillImage"/>
+    <dc:date>2026-10-15T10:22:56.017153</dc:date>
+    <dc:format>image/svg+xml</dc:format>
+    <dc:creator>
+     <cc:Agent>
+      <dc:title>Matplotlib v3.10.8, https://matplotlib.org/</dc:title>
+     </cc:Agent>
+    </dc:creator>
+   </cc:Work>
+  </rdf:RDF>
+ </metadata>
+ <defs>
+  <style type="text/css">*{stroke-linejoin: round; stroke-linecap: butt}</style>
+ </defs>
+ <g id="figure_1">
+  <g id="patch_1">
+   <path d="M 0 648 
+L 1152 648 
+L 1152 0 
+L 0 0 
+z
+" style="fill: #f4f7fb"/>
+  </g>
+  <g id="axes_1">
+   <g id="patch_2">
+    <path d="M 54 540 
+L 691.2 540 
+Q 699.84 540 699.84 531.36 
+L 699.84 124.56 
+Q 699.84 115.92 691.2 115.92 
+L 54 115.92 
+Q 45.36 115.92 45.36 124.56 
+L 45.36 531.36 
+Q 45.36 540 54 540 
+z
+" clip-path="url(#p864f10d4b2)" style="fill: #ffffff; stroke: #dfe7ef; stroke-linejoin: miter"/>
+   </g>
+   <g id="patch_3">
+    <path d="M 727.2 263.52 
+L 1098 263.52 
+Q 1106.64 263.52 1106.64 254.88 
+L 1106.64 124.56 
+Q 1106.64 115.92 1098 115.92 
+L 727.2 115.92 
+Q 718.56 115.92 718.56 124.56 
+L 718.56 254.88 
+Q 718.56 263.52 727.2 263.52 
+z
+" clip-path="url(#p864f10d4b2)" style="fill: #ffffff; stroke: #dfe7ef; stroke-linejoin: miter"/>
+   </g>
+   <g id="patch_4">
+    <path d="M 727.2 540 
+L 1098 540 
+Q 1106.64 540 1106.64 531.36 
+L 1106.64 289.44 
+Q 1106.64 280.8 1098 280.8 
+L 727.2 280.8 
+Q 718.56 280.8 718.56 289.44 
+L 718.56 531.36 
+Q 718.56 540 727.2 540 
+z
+" clip-path="url(#p864f10d4b2)" style="fill: #ffffff; stroke: #dfe7ef; stroke-linejoin: miter"/>
+   </g>
+   <g id="line2d_1">
+    <path d="M 66.96 234.36 
+L 676.8 234.36 
+" clip-path="url(#p864f10d4b2)" style="fill: none; stroke: #eaf0f5; stroke-width: 0.8; stroke-linecap: square"/>
+   </g>
+   <g id="line2d_2">
+    <path d="M 66.96 268.92 
+L 676.8 268.92 
+" clip-path="url(#p864f10d4b2)" style="fill: none; stroke: #eaf0f5; stroke-width: 0.8; stroke-linecap: square"/>
+   </g>
+   <g id="line2d_3">
+    <path d="M 66.96 303.48 
+L 676.8 303.48 
+" clip-path="url(#p864f10d4b2)" style="fill: none; stroke: #eaf0f5; stroke-width: 0.8; stroke-linecap: square"/>
+   </g>
+   <g id="line2d_4">
+    <path d="M 66.96 338.04 
+L 676.8 338.04 
+" clip-path="url(#p864f10d4b2)" style="fill: none; stroke: #eaf0f5; stroke-width: 0.8; stroke-linecap: square"/>
+   </g>
+   <g id="line2d_5">
+    <path d="M 66.96 372.6 
+L 676.8 372.6 
+" clip-path="url(#p864f10d4b2)" style="fill: none; stroke: #eaf0f5; stroke-width: 0.8; stroke-linecap: square"/>
+   </g>
+   <g id="line2d_6">
+    <path d="M 66.96 407.16 
+L 676.8 407.16 
+" clip-path="url(#p864f10d4b2)" style="fill: none; stroke: #eaf0f5; stroke-width: 0.8; stroke-linecap: square"/>
+   </g>
+   <g id="line2d_7">
+    <path d="M 66.96 441.72 
+L 676.8 441.72 
+" clip-path="url(#p864f10d4b2)" style="fill: none; stroke: #eaf0f5; stroke-width: 0.8; stroke-linecap: square"/>
+   </g>
+   <g id="line2d_8">
+    <path d="M 66.96 476.28 
+L 676.8 476.28 
+" clip-path="url(#p864f10d4b2)" style="fill: none; stroke: #eaf0f5; stroke-width: 0.8; stroke-linecap: square"/>
+   </g>
+   <g id="line2d_9">
+    <path d="M 66.96 510.84 
+L 676.8 510.84 
+" clip-path="url(#p864f10d4b2)" style="fill: none; stroke: #eaf0f5; stroke-width: 0.8; stroke-linecap: square"/>
+   </g>
+   <g id="text_1">
+    <text style="font-weight: 700; font-size: 29px; font-family: 'DejaVu Sans'; text-anchor: start; fill: #172d49" x="46.8" y="54.802188" transform="rotate(-0 46.8 54.802188)">Parameters van de dataset</text>
+   </g>
+   <g id="text_2">
+    <text style="font-size: 15px; font-family: 'DejaVu Sans'; text-anchor: start; fill: #52657c" x="46.8" y="85.323281" transform="rotate(-0 46.8 85.323281)">100 unieke modellen  |  Ingestelde bereiken en stapgroottes van de generator</text>
+   </g>
+   <g id="text_3">
+    <text style="font-weight: 700; font-size: 13px; font-family: 'DejaVu Sans'; text-anchor: start; fill: #007f86" x="66.96" y="149.027187" transform="rotate(-0 66.96 149.027187)">GEVARIEERDE INVOER</text>
+   </g>
+   <g id="text_4">
+    <text style="font-weight: 700; font-size: 13px; font-family: 'DejaVu Sans'; text-anchor: start; fill: #52657c" x="66.96" y="185.027187" transform="rotate(-0 66.96 185.027187)">Parameter</text>
+   </g>
+   <g id="text_5">
+    <text style="font-weight: 700; font-size: 13px; font-family: 'DejaVu Sans'; text-anchor: start; fill: #52657c" x="378" y="185.027187" transform="rotate(-0 378 185.027187)">Bereik / waarden</text>
+   </g>
+   <g id="text_6">
+    <text style="font-weight: 700; font-size: 13px; font-family: 'DejaVu Sans'; text-anchor: start; fill: #52657c" x="550.8" y="185.027187" transform="rotate(-0 550.8 185.027187)">Stap</text>
+   </g>
+   <g id="text_7">
+    <text style="font-size: 13px; font-family: 'DejaVu Sans'; text-anchor: start; fill: #172d49" x="66.96" y="221.027187" transform="rotate(-0 66.96 221.027187)">Overspanning</text>
+   </g>
+   <g id="text_8">
+    <text style="font-size: 13px; font-family: 'DejaVu Sans'; text-anchor: start; fill: #172d49" x="378" y="221.027187" transform="rotate(-0 378 221.027187)">3–10 m</text>
+   </g>
+   <g id="text_9">
+    <text style="font-size: 13px; font-family: 'DejaVu Sans'; text-anchor: start; fill: #172d49" x="550.8" y="221.027187" transform="rotate(-0 550.8 221.027187)">1 m</text>
+   </g>
+   <g id="text_10">
+    <text style="font-size: 13px; font-family: 'DejaVu Sans'; text-anchor: start; fill: #172d49" x="66.96" y="255.587188" transform="rotate(-0 66.96 255.587188)">Verdiepingshoogte</text>
+   </g>
+   <g id="text_11">
+    <text style="font-size: 13px; font-family: 'DejaVu Sans'; text-anchor: start; fill: #172d49" x="378" y="255.587188" transform="rotate(-0 378 255.587188)">2,6–3,6 m</text>
+   </g>
+   <g id="text_12">
+    <text style="font-size: 13px; font-family: 'DejaVu Sans'; text-anchor: start; fill: #172d49" x="550.8" y="255.587188" transform="rotate(-0 550.8 255.587188)">0,2 m</text>
+   </g>
+   <g id="text_13">
+    <text style="font-size: 13px; font-family: 'DejaVu Sans'; text-anchor: start; fill: #172d49" x="66.96" y="290.147187" transform="rotate(-0 66.96 290.147187)">Balkbreedte</text>
+   </g>
+   <g id="text_14">
+    <text style="font-size: 13px; font-family: 'DejaVu Sans'; text-anchor: start; fill: #172d49" x="378" y="290.147187" transform="rotate(-0 378 290.147187)">200–1.000 mm</text>
+   </g>
+   <g id="text_15">
+    <text style="font-size: 13px; font-family: 'DejaVu Sans'; text-anchor: start; fill: #172d49" x="550.8" y="290.147187" transform="rotate(-0 550.8 290.147187)">50 mm</text>
+   </g>
+   <g id="text_16">
+    <text style="font-size: 13px; font-family: 'DejaVu Sans'; text-anchor: start; fill: #172d49" x="66.96" y="324.707187" transform="rotate(-0 66.96 324.707187)">Balkhoogte</text>
+   </g>
+   <g id="text_17">
+    <text style="font-size: 13px; font-family: 'DejaVu Sans'; text-anchor: start; fill: #172d49" x="378" y="324.707187" transform="rotate(-0 378 324.707187)">200–1.000 mm</text>
+   </g>
+   <g id="text_18">
+    <text style="font-size: 13px; font-family: 'DejaVu Sans'; text-anchor: start; fill: #172d49" x="550.8" y="324.707187" transform="rotate(-0 550.8 324.707187)">50 mm</text>
+   </g>
+   <g id="text_19">
+    <text style="font-size: 13px; font-family: 'DejaVu Sans'; text-anchor: start; fill: #172d49" x="66.96" y="359.267187" transform="rotate(-0 66.96 359.267187)">Kolombreedte</text>
+   </g>
+   <g id="text_20">
+    <text style="font-size: 13px; font-family: 'DejaVu Sans'; text-anchor: start; fill: #172d49" x="378" y="359.267187" transform="rotate(-0 378 359.267187)">200–1.000 mm</text>
+   </g>
+   <g id="text_21">
+    <text style="font-size: 13px; font-family: 'DejaVu Sans'; text-anchor: start; fill: #172d49" x="550.8" y="359.267187" transform="rotate(-0 550.8 359.267187)">50 mm</text>
+   </g>
+   <g id="text_22">
+    <text style="font-size: 13px; font-family: 'DejaVu Sans'; text-anchor: start; fill: #172d49" x="66.96" y="393.827187" transform="rotate(-0 66.96 393.827187)">Kolomhoogte</text>
+   </g>
+   <g id="text_23">
+    <text style="font-size: 13px; font-family: 'DejaVu Sans'; text-anchor: start; fill: #172d49" x="378" y="393.827187" transform="rotate(-0 378 393.827187)">200–1.000 mm</text>
+   </g>
+   <g id="text_24">
+    <text style="font-size: 13px; font-family: 'DejaVu Sans'; text-anchor: start; fill: #172d49" x="550.8" y="393.827187" transform="rotate(-0 550.8 393.827187)">50 mm</text>
+   </g>
+   <g id="text_25">
+    <text style="font-size: 13px; font-family: 'DejaVu Sans'; text-anchor: start; fill: #172d49" x="66.96" y="428.387187" transform="rotate(-0 66.96 428.387187)">Belastingbreedte B</text>
+   </g>
+   <g id="text_26">
+    <text style="font-size: 13px; font-family: 'DejaVu Sans'; text-anchor: start; fill: #172d49" x="378" y="428.387187" transform="rotate(-0 378 428.387187)">3–10 m</text>
+   </g>
+   <g id="text_27">
+    <text style="font-size: 13px; font-family: 'DejaVu Sans'; text-anchor: start; fill: #172d49" x="550.8" y="428.387187" transform="rotate(-0 550.8 428.387187)">1 m</text>
+   </g>
+   <g id="text_28">
+    <text style="font-size: 13px; font-family: 'DejaVu Sans'; text-anchor: start; fill: #172d49" x="66.96" y="462.947187" transform="rotate(-0 66.96 462.947187)">Overige permanente belasting</text>
+   </g>
+   <g id="text_29">
+    <text style="font-size: 13px; font-family: 'DejaVu Sans'; text-anchor: start; fill: #172d49" x="378" y="462.947187" transform="rotate(-0 378 462.947187)">0,50–3,00 kN/m²</text>
+   </g>
+   <g id="text_30">
+    <text style="font-size: 13px; font-family: 'DejaVu Sans'; text-anchor: start; fill: #172d49" x="550.8" y="462.947187" transform="rotate(-0 550.8 462.947187)">0,25 kN/m²</text>
+   </g>
+   <g id="text_31">
+    <text style="font-size: 13px; font-family: 'DejaVu Sans'; text-anchor: start; fill: #172d49" x="66.96" y="497.507187" transform="rotate(-0 66.96 497.507187)">Gebruikscategorie</text>
+   </g>
+   <g id="text_32">
+    <text style="font-size: 13px; font-family: 'DejaVu Sans'; text-anchor: start; fill: #172d49" x="378" y="497.507187" transform="rotate(-0 378 497.507187)">A, B of C</text>
+   </g>
+   <g id="text_33">
+    <text style="font-size: 13px; font-family: 'DejaVu Sans'; text-anchor: start; fill: #172d49" x="550.8" y="497.507187" transform="rotate(-0 550.8 497.507187)">Categorisch</text>
+   </g>
+   <g id="text_34">
+    <text style="font-weight: 700; font-size: 13px; font-family: 'DejaVu Sans'; text-anchor: start; fill: #007f86" x="740.16" y="149.027187" transform="rotate(-0 740.16 149.027187)">VASTE UITGANGSPUNTEN</text>
+   </g>
+   <g id="text_35">
+    <text style="font-size: 14px; font-family: 'DejaVu Sans'; text-anchor: start; fill: #172d49" x="740.16" y="186.023125" transform="rotate(-0 740.16 186.023125)">Betonklasse: C30/37</text>
+   </g>
+   <g id="text_36">
+    <text style="font-size: 14px; font-family: 'DejaVu Sans'; text-anchor: start; fill: #172d49" x="740.16" y="216.983125" transform="rotate(-0 740.16 216.983125)">Soortelijk gewicht: 25 kN/m³</text>
+   </g>
+   <g id="text_37">
+    <text style="font-size: 14px; font-family: 'DejaVu Sans'; text-anchor: start; fill: #172d49" x="740.16" y="247.943125" transform="rotate(-0 740.16 247.943125)">Analyse: eerste orde</text>
+   </g>
+   <g id="text_38">
+    <text style="font-weight: 700; font-size: 13px; font-family: 'DejaVu Sans'; text-anchor: start; fill: #007f86" x="740.16" y="313.907188" transform="rotate(-0 740.16 313.907188)">AFGELEIDE INVOER</text>
+   </g>
+   <g id="text_39">
+    <text style="font-weight: 700; font-size: 12.5px; font-family: 'DejaVu Sans'; text-anchor: start; fill: #172d49" x="740.16" y="351.929219" transform="rotate(-0 740.16 351.929219)">Vloerdikte t = B / 30</text>
+   </g>
+   <g id="text_40">
+    <text style="font-size: 11.5px; font-family: 'DejaVu Sans'; text-anchor: start; fill: #52657c" x="740.16" y="370.958516" transform="rotate(-0 740.16 370.958516)">0,100–0,333 m  |  stap ≈ 0,033 m</text>
+   </g>
+   <g id="text_41">
+    <text style="font-weight: 700; font-size: 12.5px; font-family: 'DejaVu Sans'; text-anchor: start; fill: #172d49" x="740.16" y="400.715391" transform="rotate(-0 740.16 400.715391)">Eigengewicht vloer g_v = 25 × t</text>
+   </g>
+   <g id="text_42">
+    <text style="font-size: 11.5px; font-family: 'DejaVu Sans'; text-anchor: start; fill: #52657c" x="740.16" y="419.918516" transform="rotate(-0 740.16 419.918516)">2,500–8,333 kN/m²  |  stap ≈ 0,833</text>
+   </g>
+   <g id="text_43">
+    <text style="font-weight: 700; font-size: 12.5px; font-family: 'DejaVu Sans'; text-anchor: start; fill: #172d49" x="740.16" y="449.675391" transform="rotate(-0 740.16 449.675391)">Totaal permanent g = g_v + g_overig</text>
+   </g>
+   <g id="text_44">
+    <text style="font-size: 11.5px; font-family: 'DejaVu Sans'; text-anchor: start; fill: #52657c" x="740.16" y="469.013281" transform="rotate(-0 740.16 469.013281)">3,000–11,333 kN/m²</text>
+   </g>
+   <g id="text_45">
+    <text style="font-weight: 700; font-size: 12.5px; font-family: 'DejaVu Sans'; text-anchor: start; fill: #172d49" x="740.16" y="498.760391" transform="rotate(-0 740.16 498.760391)">Permanente lijnbelasting q = g × B</text>
+   </g>
+   <g id="text_46">
+    <text style="font-size: 11.5px; font-family: 'DejaVu Sans'; text-anchor: start; fill: #52657c" x="740.16" y="517.973281" transform="rotate(-0 740.16 517.973281)">9,000–113,333 kN/m</text>
+   </g>
+   <g id="text_47">
+    <text style="font-size: 13px; font-family: 'DejaVu Sans'; text-anchor: start; fill: #52657c" x="46.8" y="575.267187" transform="rotate(-0 46.8 575.267187)">Steekproef: 100 willekeurige, unieke combinaties; niet alle mogelijke combinaties zijn doorgerekend.</text>
+   </g>
+   <g id="text_48">
+    <text style="font-size: 12px; font-family: 'DejaVu Sans'; text-anchor: start; fill: #52657c" x="46.8" y="601.63125" transform="rotate(-0 46.8 601.63125)">Grenzen zijn inclusief. Afgeleide bereiken zijn theoretisch; g en q hebben geen uniforme stapgrootte.</text>
+   </g>
+   <g id="text_49">
+    <text style="font-size: 10px; font-family: 'DejaVu Sans'; text-anchor: start; fill: #52657c" x="46.8" y="628.300313" transform="rotate(-0 46.8 628.300313)">Bron: genereer_dataset.py  •  batch met seed 20261014  •  model_id is alleen een identificatie</text>
+   </g>
+  </g>
+ </g>
+ <defs>
+  <clipPath id="p864f10d4b2">
+   <rect x="0" y="0" width="1152" height="648"/>
+  </clipPath>
+ </defs>
+</svg>
