@@ -1,0 +1,150 @@
+<!doctype html>
+<html lang="nl">
+<head>
+<meta charset="utf-8">
+<title>Raamwerk-app: krachtsverdeling met segmentnetwerken</title>
+<link rel="icon" type="image/png" href="{{FAVICON}}">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Roboto:ital,wght@0,300..700;1,400&display=swap" rel="stylesheet">
+<style>
+  /* Huisstijl Pieters Bouwtechniek (kleuren, Roboto, rechte hoeken, afgesneden knoppen) */
+  :root { --navy:#00257b; --blue:#005af8; --blue-hover:#3d84ff; --dark:#021646; --green:#2c9d78; --teal:#007082; --light-blue:#aaeaff;
+          --burgundy:#8a476e; --red:#a85461; --yellow:#e8e591; --warm:#f2ede6; --ice:#eefbfe; --grey:#e1e1e1; --muted:#787575;
+          --ink:#021646; --line:#e1e1e1; --warn:#9a6a00; --err:#a85461; --tue:#c81919;
+          --onder:#8a476e; --midden:#005af8; --boven:#2c9d78; }
+  * { box-sizing: border-box; }
+  html { background: var(--warm); }
+  body { font: 16px/1.5 Roboto, "Segoe UI", Arial, sans-serif; color: var(--ink); margin: 0; }
+  .wrap { max-width: 1500px; margin: 0 auto; padding: 0 28px; }
+  header.top { background: #fff; border-bottom: 1px solid var(--grey); }
+  header.top .wrap { display: flex; align-items: center; justify-content: space-between; gap: 24px; height: 84px; }
+  header.top img.pieters { height: 44px; } header.top img.tue { height: 40px; }
+  header.top .mid { flex: 1; text-align: center; color: var(--muted); font-size: 13px; letter-spacing: .08em; text-transform: uppercase; }
+  .hero { background: var(--navy); color: #fff; position: relative; overflow: hidden; }
+  .hero .wrap { padding-top: 44px; padding-bottom: 52px; }
+  .hero::after { content: ""; position: absolute; right: 0; bottom: 0; width: 30%; height: 100%; background: var(--blue);
+                 clip-path: polygon(45% 0, 100% 0, 100% 100%, 0 100%); }
+  .hero > .wrap { position: relative; z-index: 1; }
+  .hero .label { display: inline-block; font-size: 13px; font-weight: 500; letter-spacing: .12em; text-transform: uppercase; color: var(--light-blue); margin-bottom: 10px; }
+  h1 { font-weight: 500; text-transform: uppercase; letter-spacing: .02em; font-size: clamp(28px, 3.4vw, 46px); line-height: 1.08; margin: 0 0 16px; max-width: 900px; }
+  .hero p { max-width: 820px; color: #d8e2f5; margin: 0; font-weight: 300; font-size: 17px; }
+  main.wrap { padding-top: 28px; padding-bottom: 20px; }
+  h2 { font-weight: 500; text-transform: uppercase; letter-spacing: .04em; font-size: 20px; margin: 0 0 14px; color: var(--navy); display: flex; align-items: center; gap: 12px; }
+  h2 .nr { display: inline-flex; align-items: center; justify-content: center; width: 34px; height: 34px; background: var(--blue); color: #fff; font-size: 16px;
+           clip-path: polygon(100% 0, 100% 100%, 9px 100%, 0 calc(100% - 7px), 0 0); }
+  h3 { font-weight: 500; color: var(--navy); }
+  section { background: #fff; padding: 26px 30px; margin: 0 0 22px; border-top: 4px solid var(--navy); }
+  section.res { border-top-color: var(--blue); }
+  .sub { color: var(--muted); margin: 0 0 4px; line-height: 1.5; }
+  .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(210px, 1fr)); gap: 14px 22px; }
+  label.f { display: flex; flex-direction: column; gap: 5px; font-size: 13px; font-weight: 500; color: var(--navy); letter-spacing: .01em; }
+  input, select { font: inherit; font-weight: 400; color: var(--ink); padding: 8px 10px; border: 1px solid #c9ccd3; border-radius: 0; width: 100%; background: #fff; outline: none; transition: border-color .15s, box-shadow .15s; }
+  label.f input, label.f select { font-size: 15px; }
+  input:hover, select:hover { border-color: var(--navy); }
+  input:focus, select:focus { border-color: var(--blue); box-shadow: 0 0 0 3px rgba(0,90,248,.18); }
+  input.err { border-color: var(--err); background: #fbf1f3; } input.warn { border-color: #d2a200; background: #fdfbe6; }
+  .spans { display: flex; flex-wrap: wrap; gap: 12px; } .spans label { width: 100px; }
+  table { border-collapse: collapse; width: 100%; } th, td { padding: 8px 10px; border-bottom: 1px solid var(--line); text-align: left; vertical-align: top; }
+  th { font-size: 12px; color: #fff; background: var(--navy); font-weight: 500; text-transform: uppercase; letter-spacing: .05em; border-bottom: none; }
+  tr:nth-child(even) td { background: #fafbfd; }
+  #verdiepingen td input { width: 88px; } #verdiepingen td.pair { white-space: nowrap; } #verdiepingen td.pair input { width: 76px; }
+  .hint { display: block; font-size: 12px; color: var(--muted); margin-top: 3px; line-height: 1.3; } .hint.warn { color: var(--warn); font-weight: 500; } .hint.err { color: var(--err); }
+  .meldingen p { margin: 6px 0; padding: 8px 12px; border-left: 4px solid; } .meldingen .err { background: #fbf1f3; color: #7d2f3c; border-color: var(--red); } .meldingen .warn { background: #fdfbe6; color: #6b5200; border-color: #d2a200; }
+  /* knoppen zoals op pieters.net: rechthoekig, linksonder afgesneden */
+  button, .knop { font: inherit; font-weight: 500; padding: 14px 26px; border: none; border-radius: 0; background: var(--blue); color: #fff; cursor: pointer;
+           clip-path: polygon(100% 0, 100% 100%, 16px 100%, 0 calc(100% - 10px), 0 0); transition: background .15s; display: inline-block; line-height: 1.3; }
+  a.knop, a.knop:hover { text-decoration: none; color: #fff; }
+  button:hover, .knop:hover { background: var(--blue-hover); } button:focus-visible { background: var(--dark); outline: none; }
+  button:disabled { background: #a9b3c6; cursor: not-allowed; }
+  button.sec, .knop.sec { background: var(--navy); padding: 9px 18px; font-size: 14px; clip-path: polygon(100% 0, 100% 100%, 10px 100%, 0 calc(100% - 7px), 0 0); }
+  button.sec:hover, .knop.sec:hover { background: var(--blue); }
+  .knoppen { display: flex; gap: 12px; align-items: center; flex-wrap: wrap; }
+  details summary { cursor: pointer; color: var(--blue); font-weight: 500; }
+  svg { width: 100%; height: auto; display: block; } svg text { font-family: Roboto, "Segoe UI", Arial, sans-serif; } svg text:not([fill]) { fill: var(--dark); }
+  #schets { background: var(--ice); padding: 8px; }
+  .diagram { margin: 14px 0 28px; border: 1px solid var(--grey); padding: 12px 14px; }
+  .diagram h3 { margin: 0 0 8px; display: flex; justify-content: space-between; align-items: center; text-transform: uppercase; font-size: 16px; letter-spacing: .04em; }
+  .verouderd { opacity: .45; } .tabwrap { overflow-x: auto; } td.num, th.num { text-align: right; font-variant-numeric: tabular-nums; }
+  td.warnc { color: var(--warn); font-weight: 600; } small { color: var(--muted); }
+  footer { background: var(--dark); color: #b8c3da; font-size: 13px; margin-top: 20px; }
+  footer .wrap { display: flex; align-items: center; gap: 28px; padding-top: 26px; padding-bottom: 30px; flex-wrap: wrap; }
+  footer .logos { display: flex; gap: 36px; align-items: center; justify-content: space-between; flex: 1; } footer .logos img { height: 36px; }
+  footer p { margin: 0; flex: 1; min-width: 300px; }
+  #status { color: var(--navy); font-weight: 500; }
+</style>
+</head>
+<body>
+<header class="top"><div class="wrap">
+  <img class="pieters" src="{{LOGO_PIETERS}}" alt="Pieters Bouwtechniek">
+  <span class="mid">Afstudeerproject TU/e &times; Pieters Bouwtechniek</span>
+  <img class="tue" src="{{LOGO_TUE}}" alt="Technische Universiteit Eindhoven">
+</div></header>
+<div class="hero"><div class="wrap">
+  <span class="label">Raamwerk-app &middot; segmentnetwerken</span>
+  <h1>Krachtsverdeling van betonraamwerken</h1>
+  <p>Vul het raamwerk in en klik op <b>Bereken</b>. De pagina rekent volledig lokaal: drie neurale netwerken (onder/midden/boven) voorspellen de balkomhullenden, de koppelregels verdelen ze over de kolommen en de N-correctie haalt de niet-gelijktijdige veranderlijke belasting eruit. Technosoft is niet nodig.</p>
+  <p style="margin-top:22px"><a class="knop" href="uitleg.html">Hoe werkt het model? &rarr;</a></p>
+</div></div>
+<main class="wrap">
+
+<section>
+  <h2><span class="nr">1</span>Algemeen</h2>
+  <div class="grid">
+    <label class="f">Aantal verdiepingen (3 - 10)<input id="inF" type="number" min="3" max="10" step="1"></label>
+    <label class="f">Aantal beuken (3 - 10)<input id="inB" type="number" min="3" max="10" step="1"></label>
+    <label class="f">Belastingbreedte (3 - 10 m)<input id="inBreedte" type="number" min="3" max="10" step="0.1"></label>
+    <label class="f">Gebruikscategorie<select id="inCat"><option value="A">A: wonen (1,75 kN/m²)</option><option value="B">B: kantoor (2,5 kN/m²)</option><option value="C">C: bijeenkomst (5,0 kN/m²)</option></select></label>
+    <label class="f">Permanente belasting (1 - 8 kN/m²)<input id="inG" type="number" min="1" max="8" step="0.01"></label>
+  </div>
+  <p class="sub" style="margin-top:10px">Eén gebruikscategorie en één permanente belasting voor het hele raamwerk (zoals in de trainingsdata). Technosoft-equivalent: categorie via de belastinggenerator, gebruiksbelasting en puntlast op alle vloeren, sneeuw op daken. Geen wind.</p>
+</section>
+
+<section>
+  <h2><span class="nr">2</span>Beukmaten (3 - 10 m)</h2>
+  <div class="spans" id="spans"></div>
+</section>
+
+<section>
+  <h2><span class="nr">3</span>Per verdieping</h2>
+  <p class="sub">Bovenste verdieping bovenaan. "Van / t/m beuk" maakt trappen: elke verdieping minimaal 3 beuken en binnen de verdieping eronder. De kolom hoort bij de verdieping, de balk ligt bovenop die verdieping. Doorsneden 200 - 1000 mm, hoogte 2,6 - 3,6 m.
+  Grijze tekst = <b>indicatie</b> uit vuistregels (geen voorschrift; oranje als je eronder zit), zodat het ontwerp realistisch blijft maar je de designspace vrij kunt verkennen.</p>
+  <div class="tabwrap"><table id="verdiepingen"></table></div>
+  <details style="margin-top:10px"><summary class="sub">Hoe zijn de indicaties bepaald?</summary>
+    <p class="sub" id="uitlegIndicatie"></p></details>
+</section>
+
+<section>
+  <h2><span class="nr">4</span>Schets en berekenen</h2>
+  <div id="schets"></div>
+  <div class="meldingen" id="meldingen"></div>
+  <div class="knoppen" style="margin-top:12px"><button id="btnBereken">Bereken krachtsverdeling</button><button class="sec" id="btnExport">Exporteer invoer</button><label class="knop sec">Importeer invoer<input id="inImport" type="file" accept=".json" hidden></label><button class="sec" id="btnVoorbeeld">Voorbeeld herstellen</button><span id="status" class="sub"></span></div>
+</section>
+
+<section id="resultaten" class="res" hidden>
+  <h2><span class="nr">5</span>Krachtsverdeling</h2>
+  <p class="sub">Omhullende waarden per staafeinde (geen gelijktijdige belastingsituatie). Balken: netwerkvoorspelling; moment als parabool door links/midden/rechts. Kolommen: koppelregels; N inclusief N-correctie (N &minus; 0,25 &middot; N<sub>var,rest</sub>), druk negatief zoals in Technosoft. Kolom-V volgt uit de helling van de momentlijn.</p>
+  <div id="diagrammen"></div>
+  <h2>Balken</h2>
+  <div class="knoppen" style="margin-bottom:8px"><button class="sec" id="csvBalken">Download balken.csv</button></div>
+  <div class="tabwrap"><table id="tabBalken"></table></div>
+  <h2 style="margin-top:24px">Kolommen</h2>
+  <div class="knoppen" style="margin-bottom:8px"><button class="sec" id="csvKolommen">Download kolommen.csv</button></div>
+  <div class="tabwrap"><table id="tabKolommen"></table></div>
+</section>
+
+</main>
+<footer><div class="wrap">
+  <div class="logos"><img src="{{LOGO_PIETERS_WIT}}" alt="Pieters Bouwtechniek"><img src="{{LOGO_TUE_WIT}}" alt="TU/e"></div>
+  <!-- Gebouwd {{DATUM}} met maak_raamwerk_app.py. Netwerken: {{BRON}}. Rekenkern getoetst met test_raamwerk_app.py. -->
+</div></footer>
+<script>
+/*NETTEN*/
+</script>
+<script>
+/*KERN*/
+</script>
+<script>
+/*UI*/
+</script>
+</body>
+</html>

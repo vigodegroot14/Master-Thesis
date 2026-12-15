@@ -1,0 +1,274 @@
+<!doctype html>
+<html lang="nl">
+<head>
+<meta charset="utf-8">
+<title>Uitleg: hoe werkt de raamwerk-app?</title>
+<link rel="icon" type="image/png" href="{{FAVICON}}">
+{{HUISSTIJL}}
+<style>
+  main.wrap { max-width: 1100px; }
+  section p, section li { max-width: 900px; }
+  section li { margin: 4px 0; }
+  .stappen { display: grid; grid-template-columns: repeat(5, 1fr); gap: 0; margin: 18px 0 6px; }
+  .stap { background: var(--ice); padding: 16px 18px 18px; position: relative; border-left: 4px solid var(--blue); margin-right: 10px; }
+  .stap b { display: block; color: var(--navy); text-transform: uppercase; letter-spacing: .04em; font-weight: 500; margin-bottom: 4px; }
+  .stap .n { font-size: 30px; font-weight: 300; color: var(--blue); line-height: 1; display: block; margin-bottom: 8px; }
+  .stap span.t { font-size: 14px; color: var(--muted); line-height: 1.4; display: block; }
+  @media (max-width: 900px) { .stappen { grid-template-columns: 1fr 1fr; gap: 10px; } }
+  .formule { background: var(--dark); color: #fff; padding: 16px 22px; margin: 14px 0; font-size: 17px; font-family: "Cambria Math", Cambria, Georgia, serif; overflow-x: auto;
+             clip-path: polygon(100% 0, 100% 100%, 16px 100%, 0 calc(100% - 10px), 0 0); }
+  .formule small { color: #b8c3da; font-family: Roboto, Arial, sans-serif; font-size: 13px; display: block; margin-top: 6px; }
+  .kader { border-left: 4px solid var(--green); background: #f1f8f4; padding: 12px 16px; margin: 14px 0; max-width: 900px; }
+  .kader.let { border-color: #d2a200; background: #fdfbe6; }
+  .twee { display: grid; grid-template-columns: 1fr 1fr; gap: 26px; align-items: start; } @media (max-width: 900px) { .twee { grid-template-columns: 1fr; } }
+  figure { margin: 16px 0; } figcaption { font-size: 13px; color: var(--muted); margin-top: 6px; }
+  table.klein { width: auto; min-width: 60%; } table.klein td, table.klein th { padding: 6px 14px; }
+  .terug { color: #fff; }
+  code { background: var(--ice); padding: 1px 5px; font-size: 14px; }
+  .toc { display: flex; flex-wrap: wrap; gap: 8px 18px; margin-top: 18px; } .toc a { color: var(--light-blue); text-decoration: none; font-size: 14px; } .toc a:hover { color: #fff; }
+  a { color: var(--blue); }
+</style>
+</head>
+<body>
+<header class="top"><div class="wrap">
+  <img class="pieters" src="{{LOGO_PIETERS}}" alt="Pieters Bouwtechniek">
+  <span class="mid">Afstudeerproject TU/e &times; Pieters Bouwtechniek</span>
+  <img class="tue" src="{{LOGO_TUE}}" alt="Technische Universiteit Eindhoven">
+</div></header>
+<div class="hero"><div class="wrap">
+  <span class="label">Raamwerk-app &middot; uitleg</span>
+  <h1>Hoe werkt het model?</h1>
+  <p>Van Technosoft-berekeningen naar neurale netwerken, en van losse segmenten naar een compleet raamwerk. Deze pagina legt stap voor stap uit wat de app doet, welke aannames erin zitten en hoe nauwkeurig het is.</p>
+  <p style="margin-top:22px"><a class="knop" href="raamwerk_app.html">Naar de raamwerk-app &rarr;</a></p>
+  <nav class="toc"><a href="#idee">1 Idee</a><a href="#data">2 Trainingsdata</a><a href="#netwerken">3 Segmentnetwerken</a><a href="#venster">4 Vensterregel</a><a href="#koppel">5 Koppelregels</a><a href="#ncorr">6 N-correctie</a><a href="#nauwkeurig">7 Nauwkeurigheid</a><a href="#grenzen">8 Grenzen</a><a href="#indicatie">9 Vuistregels</a></nav>
+</div></div>
+<main class="wrap">
+
+<section id="idee">
+  <h2><span class="nr">1</span>Het idee in het kort</h2>
+  <p>Een raamwerk met willekeurig veel verdiepingen, beuken en trappen laat zich niet in één vaste invoervector vangen. Daarom is het probleem opgeknipt: neurale netwerken voorspellen alleen de <b>balken van één balklaag</b> (een segment), en mechanisch gemotiveerde <b>koppelregels</b> bouwen daaruit de kolomkrachten van het hele raamwerk op. Zo blijft elke stap controleerbaar: als een kolomkracht afwijkt, is na te gaan of dat aan een netwerk of aan een koppelregel ligt.</p>
+  <div class="stappen">
+    <div class="stap"><span class="n">01</span><b>Technosoft</b><span class="t">Duizenden parametrische raamwerken doorgerekend; omhullenden per balk opgeslagen.</span></div>
+    <div class="stap"><span class="n">02</span><b>Netwerken</b><span class="t">Drie netwerken (onder, midden, boven) leren balkmomenten en dwarskrachten.</span></div>
+    <div class="stap"><span class="n">03</span><b>Vensterregel</b><span class="t">Elke balk van een willekeurige laag krijgt een voorspelling via een venster van drie beuken.</span></div>
+    <div class="stap"><span class="n">04</span><b>Koppelen</b><span class="t">Dwarskrachten worden kolom-N, momentsprongen worden kolommomenten.</span></div>
+    <div class="stap" style="margin-right:0"><span class="n">05</span><b>N-correctie</b><span class="t">Corrigeert de te hoge N door niet-gelijktijdige veranderlijke belasting.</span></div>
+  </div>
+  <p class="sub">De app voert stap 3 t/m 5 uit in de browser, in een paar milliseconden. Technosoft is alleen nodig geweest om de trainingsdata en de controles te maken.</p>
+</section>
+
+<section id="data">
+  <h2><span class="nr">2</span>De trainingsdata</h2>
+  <div class="twee">
+    <div>
+      <p>Alle trainingsdata komt uit <b>Technosoft Raamwerken</b>. Een script genereert raamwerken, rekent ze automatisch door en leest de resultaten uit. De vaste opzet:</p>
+      <ul>
+        <li><b>4 verdiepingen, 5 beuken</b>, symmetrisch: L<sub>1</sub>&ndash;L<sub>2</sub>&ndash;L<sub>3</sub>&ndash;L<sub>2</sub>&ndash;L<sub>1</sub>;</li>
+        <li>betonnen balken en kolommen, kolomvoeten ingeklemd;</li>
+        <li>belastinggenerator met gebruikscategorie (veranderlijk, met patroonbelasting) plus permanente belasting op de vloeren, sneeuw op het dak, geen wind;</li>
+        <li>1e-orde berekening, <b>fundamentele omhullende</b> (UGT) per staafeinde en in het veld.</li>
+      </ul>
+      <p>Per raamwerk worden de balkwaarden van drie balklagen bewaard: laag 1 (<b style="color:var(--onder)">onder</b>), laag 2 (<b style="color:var(--midden)">midden</b>) en het dak (<b style="color:var(--boven)">boven</b>). Door de symmetrie zijn beuk 1, 2 en 3 genoeg.</p>
+    </div>
+    <figure>
+      <svg viewBox="0 0 730 330" role="img" aria-label="Trainingsraamwerk met 4 verdiepingen en 5 beuken">
+        <g stroke="#00257b" stroke-width="5">
+          <line x1="60" y1="290" x2="60" y2="50"/><line x1="160" y1="290" x2="160" y2="50"/><line x1="290" y1="290" x2="290" y2="50"/>
+          <line x1="440" y1="290" x2="440" y2="50"/><line x1="570" y1="290" x2="570" y2="50"/><line x1="670" y1="290" x2="670" y2="50"/>
+        </g>
+        <g stroke-width="7">
+          <line x1="60" y1="230" x2="600" y2="230" stroke="#8a476e"/>
+          <line x1="60" y1="170" x2="600" y2="170" stroke="#005af8"/>
+          <line x1="60" y1="110" x2="600" y2="110" stroke="#b4b9c4"/>
+          <line x1="60" y1="50" x2="600" y2="50" stroke="#2c9d78"/>
+        </g>
+        <rect x="600" y="40" width="130" height="260" fill="#fff"/>
+        <g stroke="#021646" stroke-width="5"><line x1="48" y1="292" x2="72" y2="292"/><line x1="148" y1="292" x2="172" y2="292"/><line x1="278" y1="292" x2="302" y2="292"/><line x1="428" y1="292" x2="452" y2="292"/><line x1="558" y1="292" x2="582" y2="292"/></g>
+        <g font-size="13" text-anchor="middle" fill="#021646">
+          <text x="110" y="316">L1</text><text x="225" y="316">L2</text><text x="365" y="316">L3</text><text x="505" y="316">L2</text><text x="590" y="316">L1 &rarr;</text>
+        </g>
+        <g font-size="12" text-anchor="middle">
+          <text x="110" y="222" fill="#8a476e">S21</text><text x="225" y="222" fill="#8a476e">S22</text><text x="365" y="222" fill="#8a476e">S23</text>
+          <text x="110" y="162" fill="#005af8">S25</text><text x="225" y="162" fill="#005af8">S26</text><text x="365" y="162" fill="#005af8">S27</text>
+          <text x="110" y="42" fill="#2c9d78">S33</text><text x="225" y="42" fill="#2c9d78">S34</text><text x="365" y="42" fill="#2c9d78">S35</text>
+        </g>
+        <g font-size="13" font-weight="500">
+          <text x="612" y="234" fill="#8a476e">onder</text><text x="612" y="174" fill="#005af8">midden</text><text x="612" y="114" fill="#787575">(niet gebruikt)</text><text x="612" y="54" fill="#2c9d78">boven</text>
+        </g>
+      </svg>
+      <figcaption>Trainingsraamwerk (rechterdeel ingekort). Per gekleurde laag worden beuk 1, 2 en 3 als segment opgeslagen.</figcaption>
+    </figure>
+  </div>
+  <table class="klein">
+    <tr><th>Invoer (11 parameters)</th><th class="num">Bereik in de data</th></tr>
+    <tr><td>Overspanningen L<sub>1</sub>, L<sub>2</sub>, L<sub>3</sub></td><td class="num">2,5 &ndash; 11,0 m</td></tr>
+    <tr><td>Verdiepingshoogte</td><td class="num">2,4 &ndash; 3,8 m</td></tr>
+    <tr><td>Balk b &times; h, kolom b &times; h</td><td class="num">180 &ndash; 1100 mm</td></tr>
+    <tr><td>Belastingbreedte</td><td class="num">2,5 &ndash; 11,0 m</td></tr>
+    <tr><td>Gebruiksbelasting (categorie A, B, C)</td><td class="num">1,75 / 2,5 / 5,0 kN/m&sup2;</td></tr>
+    <tr><td>Permanente belasting</td><td class="num">0,5 &ndash; 9,0 kN/m&sup2;</td></tr>
+  </table>
+  <p class="sub" style="margin-top:10px">Training op <b>4687 raamwerken</b>, waarvan een deel met ongelijke beukmaten (L<sub>1</sub> &ne; L<sub>2</sub> &ne; L<sub>3</sub>). Keuzes zoals het aantal epochs zijn gemaakt met 5-voudige kruisvalidatie op de trainingsdata. Aparte testsets zijn alleen achteraf gebruikt om te meten, nooit om iets af te stellen. De data loopt iets breder dan de app toestaat (3 &ndash; 10 m, 200 &ndash; 1000 mm, 2,6 &ndash; 3,6 m), zodat de app niet aan de randen van de data rekent.</p>
+</section>
+
+<section id="netwerken">
+  <h2><span class="nr">3</span>De drie segmentnetwerken</h2>
+  <p>Er is één netwerk per positie in de hoogte, omdat de randvoorwaarden van een balklaag verschillen:</p>
+  <ul>
+    <li><b style="color:var(--onder)">onder</b>: balklaag 1, met de ingeklemde kolomvoeten vlak eronder;</li>
+    <li><b style="color:var(--midden)">midden</b>: een tussenlaag met kolommen boven en onder elke knoop;</li>
+    <li><b style="color:var(--boven)">boven</b>: een dak of terras, zonder kolom erboven. Hier staat ook sneeuw op in plaats van gebruiksbelasting.</li>
+  </ul>
+  <div class="twee">
+    <div>
+      <p>Elk netwerk is een <b>meerlaags perceptron 11&ndash;64&ndash;64&ndash;13</b>:</p>
+      <ul>
+        <li>11 invoeren (tabel hierboven), twee verborgen lagen van 64 neuronen met ReLU, 13 uitvoeren;</li>
+        <li>invoer en uitvoer gestandaardiseerd (gemiddelde 0, standaardafwijking 1);</li>
+        <li>Adam, batch 16, L2-regularisatie 0,01, leersnelheid 0,001 &rarr; 0,0003 &rarr; 0,0001, 3000 epochs.</li>
+      </ul>
+    </div>
+    <div>
+      <p>De <b>13 uitvoeren</b> zijn omhullende waarden van de drie balken in het venster:</p>
+      <ul>
+        <li>beuk 1 en beuk 2: M links, M veld, M rechts, V links, V rechts (2 &times; 5);</li>
+        <li>beuk 3 (de middelste, symmetrisch): M links, M veld, V links (3).</li>
+      </ul>
+      <p class="sub">M links/rechts = maximaal steunpuntmoment, M veld = minimaal veldmoment, V = extreme dwarskracht aan het balkeinde.</p>
+    </div>
+  </div>
+  <table class="klein">
+    <tr><th>Netwerk</th><th class="num">Gem. abs. fout M</th><th class="num">Gem. abs. fout V</th></tr>
+    <tr><td>onder</td><td class="num">5,2 kNm</td><td class="num">3,0 kN</td></tr>
+    <tr><td>midden</td><td class="num">5,1 kNm</td><td class="num">2,8 kN</td></tr>
+    <tr><td>boven</td><td class="num">4,1 kNm</td><td class="num">2,4 kN</td></tr>
+  </table>
+  <p class="sub" style="margin-top:8px">Gemeten op een aparte testset van 160 nieuwe raamwerken, die niet bij de training is gebruikt.</p>
+</section>
+
+<section id="venster">
+  <h2><span class="nr">4</span>Van segment naar willekeurige balklaag: de vensterregel</h2>
+  <p>Een netwerk kent maar drie overspanningen, gezien vanaf de gevel. Een echte balklaag kan 3 tot 10 beuken met verschillende maten hebben. Voor elke balk wordt daarom een <b>venster van drie beuken</b> gekozen:</p>
+  <ul>
+    <li><b>Buitenste beuk</b> (bij de gevel): venster = de eerste drie beuken vanaf die gevel, uitvoer <i>beuk 1</i>.</li>
+    <li><b>Tweede beuk</b>: hetzelfde venster, uitvoer <i>beuk 2</i>.</li>
+    <li><b>Binnenbeuk</b> (minstens twee beuken van beide gevels): twee keer voorspellen, met de balk als <i>beuk 3</i>. Het linkereinde komt uit het venster met de twee beuken links ervan, het rechtereinde uit het gespiegelde venster met de twee beuken rechts ervan. Het veldmoment is het gemiddelde van beide.</li>
+  </ul>
+  <p>Aan de rechtergevel wordt de laag gespiegeld, zodat ook daar &ldquo;beuk 1&rdquo; tegen de gevel ligt.</p>
+  <figure>
+    <svg viewBox="0 0 900 170" role="img" aria-label="Vensterregel op een laag met 7 beuken">
+      <g font-size="13" text-anchor="middle" fill="#021646">
+        <line x1="40" y1="70" x2="860" y2="70" stroke="#00257b" stroke-width="6"/>
+        <g stroke="#00257b" stroke-width="5"><line x1="40" y1="70" x2="40" y2="110"/><line x1="140" y1="70" x2="140" y2="110"/><line x1="260" y1="70" x2="260" y2="110"/><line x1="370" y1="70" x2="370" y2="110"/><line x1="480" y1="70" x2="480" y2="110"/><line x1="600" y1="70" x2="600" y2="110"/><line x1="700" y1="70" x2="700" y2="110"/><line x1="860" y1="70" x2="860" y2="110"/></g>
+        <text x="90" y="128">5,4</text><text x="200" y="128">7,2</text><text x="315" y="128">6,0</text><text x="425" y="128">6,0</text><text x="540" y="128">7,2</text><text x="650" y="128">4,8</text><text x="780" y="128">6,6 m</text>
+        <rect x="40" y="18" width="330" height="10" fill="#005af8"/><text x="205" y="14" fill="#005af8">venster beuk 1 en 2 (vanaf links)</text>
+        <rect x="140" y="40" width="340" height="10" fill="#2c9d78"/><text x="310" y="62" fill="#2c9d78" font-size="12">venster links van beuk 4</text>
+        <rect x="370" y="146" width="330" height="10" fill="#8a476e"/><text x="535" y="168" fill="#8a476e" font-size="12">gespiegeld venster rechts van beuk 4</text>
+        <rect x="480" y="18" width="380" height="10" fill="#3d84ff" opacity=".55"/><text x="670" y="14" fill="#3d84ff">venster beuk 6 en 7 (gespiegeld)</text>
+      </g>
+    </svg>
+    <figcaption>Voorbeeld met 7 beuken: beuk 1 en 2 gebruiken het venster vanaf links, beuk 6 en 7 dat vanaf rechts. Beuk 3 t/m 5 zijn binnenbeuken; voor beuk 4 zijn beide vensters getekend.</figcaption>
+  </figure>
+  <p><b>Welk netwerk?</b> Balklaag 1 gebruikt <b style="color:var(--onder)">onder</b>. Een balk met een balk recht erboven gebruikt <b style="color:var(--midden)">midden</b>. Een balk zonder balk erboven (dak of terras bij een trap) gebruikt <b style="color:var(--boven)">boven</b>. Bij trappen kan één laag dus deels midden en deels boven zijn; elk deel krijgt dan de vensterregel over de beuken van die hele laag.</p>
+</section>
+
+<section id="koppel">
+  <h2><span class="nr">5</span>Koppelregels: van balken naar kolommen</h2>
+  <p>De kolomkrachten worden niet door een netwerk voorspeld. Ze volgen uit evenwicht in de knopen, van boven naar beneden:</p>
+  <div class="twee">
+    <div>
+      <h3>Normaalkracht</h3>
+      <div class="formule">N<sub>kop</sub> = N<sub>voet, kolom erboven</sub> + V<sub>balk links</sub> + V<sub>balk rechts</sub><br>N<sub>voet</sub> = N<sub>kop</sub> + 1,35 &middot; 25 &middot; b &middot; h &middot; H
+        <small>Eindwaarden van de dwarskracht van de aansluitende balken plus het eigen gewicht van de kolom (25 kN/m&sup3;, factor 1,35).</small></div>
+      <h3>Moment</h3>
+      <div class="formule">&Delta;M = M<sub>balk rechts, linkereinde</sub> &minus; M<sub>balk links, rechtereinde</sub><br>
+        kolom erboven en eronder: elk &frac12;&middot;&Delta;M &nbsp;&nbsp;|&nbsp;&nbsp; geen kolom erboven: 100% naar onder<br>
+        M<sub>voet, laag 1</sub> = &minus;0,5 &middot; M<sub>kop, laag 1</sub> &nbsp;&nbsp;&nbsp; V<sub>kolom</sub> = (M<sub>kop</sub> &minus; M<sub>voet</sub>) / H
+        <small>Het verschil in balkmomenten (de momentsprong) in de knoop moet door de kolommen worden opgenomen. De voetregel volgt uit de overdrachtsfactor &frac12; naar een ingeklemde voet.</small></div>
+    </div>
+    <figure>
+      <svg viewBox="0 0 420 340" role="img" aria-label="Knoopevenwicht">
+        <line x1="20" y1="170" x2="400" y2="170" stroke="#005af8" stroke-width="10"/>
+        <line x1="210" y1="20" x2="210" y2="320" stroke="#00257b" stroke-width="12"/>
+        <circle cx="210" cy="170" r="10" fill="#021646"/>
+        <g font-size="14" fill="#021646">
+          <text x="30" y="156">balk links</text><text x="310" y="156">balk rechts</text>
+          <text x="222" y="40">kolom erboven: N<tspan baseline-shift="sub" font-size="10">voet</tspan>, &frac12;&Delta;M</text>
+          <text x="222" y="310">kolom eronder: N<tspan baseline-shift="sub" font-size="10">kop</tspan>, &frac12;&Delta;M</text>
+        </g>
+        <g stroke="#2c9d78" stroke-width="3" fill="#2c9d78">
+          <line x1="150" y1="120" x2="150" y2="160"/><polygon points="144,155 156,155 150,166"/>
+          <line x1="270" y1="120" x2="270" y2="160"/><polygon points="264,155 276,155 270,166"/>
+        </g>
+        <g font-size="13" fill="#2c9d78"><text x="100" y="112">V<tspan baseline-shift="sub" font-size="10">links</tspan></text><text x="276" y="112">V<tspan baseline-shift="sub" font-size="10">rechts</tspan></text></g>
+        <path d="M 170 215 A 45 45 0 0 0 250 215" fill="none" stroke="#8a476e" stroke-width="3"/><polygon points="246,206 256,214 244,220" fill="#8a476e"/>
+        <text x="140" y="232" font-size="15" fill="#8a476e">&Delta;M</text>
+      </svg>
+      <figcaption>Knoopevenwicht: de balkdwarskrachten gaan als normaalkracht de kolom in, de momentsprong wordt over de kolommen verdeeld.</figcaption>
+    </figure>
+  </div>
+  <div class="kader let"><b>Let op:</b> de 50/50-verdeling houdt geen rekening met verschillen in kolomstijfheid of verdiepingshoogte. Daardoor zijn de kolommomenten de minst nauwkeurige uitvoer van de app (zie hoofdstuk 7). Een verdeling naar stijfheid (EI/H) is een logische vervolgstap.</div>
+</section>
+
+<section id="ncorr">
+  <h2><span class="nr">6</span>De N-correctie</h2>
+  <p>De balkdwarskrachten zijn <b>omhullenden</b>: elke balk krijgt zijn eigen ongunstigste stand van de veranderlijke belasting. Telt de koppelregel die over alle verdiepingen op, dan staat in de kolom-N elke vloer tegelijk op zijn ongunstigst. In Technosoft is dat niet zo: daar werken de veranderlijke belastingen van de verschillende vloeren niet allemaal tegelijk met hun volle waarde. Hoe meer vloeren een kolom draagt, hoe te hoger de gekoppelde N wordt (zonder correctie ongeveer 4% te veel).</p>
+  <div class="formule">N<sub>gecorrigeerd</sub> = N<sub>koppel</sub> &minus; &alpha; &middot; N<sub>var,rest</sub>&nbsp;&nbsp;&nbsp;&nbsp; met &alpha; = 0,25<br>
+    N<sub>var,rest</sub> = 1,5 &middot; q &middot; b &middot; ( &Sigma; L/2 over alle gedragen vloeren &minus; de grootste daarvan )
+    <small>q = gebruiksbelasting van de categorie, b = belastingbreedte, L/2 = de halve overspanningen van de balken die op de kolom aansluiten (invloedsbreedte) per gedragen balklaag. De vloer met de grootste invloedsbreedte telt volledig mee; van de rest wordt 25% afgetrokken.</small></div>
+  <p>&alpha; = 0,25 is één vaste factor. Die is bepaald op raamwerken die niet in de testsets zitten, met de balkwaarden uit Technosoft, zodat alleen de koppelfout werd gecorrigeerd en niet de netwerkfout. Daarna is gecontroleerd dat dezelfde &alpha; ook werkt voor ongelijke beuken, trappen en andere hoogtes. Daar ging de N-fout van ongeveer 4% naar 1 &ndash; 2%.</p>
+</section>
+
+<section id="nauwkeurig">
+  <h2><span class="nr">7</span>Hoe nauwkeurig is het?</h2>
+  <p>Vergeleken met volledige Technosoft-berekeningen van dezelfde raamwerken (gemiddelde afwijking als percentage van de Technosoft-waarde):</p>
+  <table class="klein">
+    <tr><th>Raamwerk</th><th class="num">Balk M</th><th class="num">Balk V</th><th class="num">Kolom N (gecorrigeerd)</th></tr>
+    <tr><td>Regelmatige raamwerken (gelijke en ongelijke beuken)</td><td class="num" colspan="2" style="text-align:center">2,2 &ndash; 2,7%</td><td class="num">1 &ndash; 2%</td></tr>
+    <tr><td>Alles-in-&eacute;&eacute;n: 7 beuken, 6 lagen, trappen, wisselende hoogtes en doorsneden</td><td class="num">4,7%</td><td class="num">2,6%</td><td class="num">2,0%</td></tr>
+    <tr><td>Eigen ontwerp uit de app: 8 beuken, 5 lagen met een terras</td><td class="num">4,6%</td><td class="num">2,6%</td><td class="num">2,1%</td></tr>
+  </table>
+  <h3 style="margin-top:22px">Waar komt de fout vandaan?</h3>
+  <p>Door de koppeling ook eens te voeden met de <i>echte</i> Technosoft-balkwaarden in plaats van de netwerkvoorspelling, zijn de twee foutbronnen te scheiden (23 raamwerken):</p>
+  <table class="klein">
+    <tr><th>Grootheid</th><th class="num">Alleen koppelregels</th><th class="num">Netwerken + koppelregels</th><th>Grootste bron</th></tr>
+    <tr><td>Kolom N</td><td class="num">0,2 &ndash; 1,3%</td><td class="num">1,2 &ndash; 2,7%</td><td>de netwerken</td></tr>
+    <tr><td>Kolom M</td><td class="num">19,6%</td><td class="num">25,4%</td><td>de koppelregels (50/50-verdeling)</td></tr>
+  </table>
+  <div class="kader">Dit is precies waarom voor een modulaire opbouw is gekozen in plaats van &eacute;&eacute;n groot netwerk voor het hele raamwerk: je kunt per stap zien waar de afwijking ontstaat, en gericht verbeteren. Een betere momentverdeling in de knoop pakt bijvoorbeeld het grootste deel van de kolommomentfout aan, zonder dat er opnieuw getraind hoeft te worden.</div>
+</section>
+
+<section id="grenzen">
+  <h2><span class="nr">8</span>Grenzen en bekende zwakke plekken</h2>
+  <ul>
+    <li><b>Geldigheid:</b> 3 &ndash; 10 verdiepingen, 3 &ndash; 10 beuken (per laag minimaal 3), overspanning 3 &ndash; 10 m, hoogte 2,6 &ndash; 3,6 m, doorsneden 200 &ndash; 1000 mm, belastingbreedte 3 &ndash; 10 m. Buiten deze grenzen weigert de app.</li>
+    <li><b>Omhullenden, geen belastingsituatie:</b> de waarden per staafeinde komen uit verschillende belastingstanden en horen dus niet bij &eacute;&eacute;n gelijktijdige situatie.</li>
+    <li><b>Geen wind, geen 2e orde, geen balknormaalkracht.</b> Eén gebruikscategorie en één permanente belasting voor het hele raamwerk.</li>
+    <li><b>Veel verdiepingen (&ge; 6):</b> de netwerken kennen alleen raamwerken van 4 lagen. Buitenkolommen krijgen dan een paar procent te weinig N, de eerste binnenkolom een paar procent te veel.</li>
+    <li><b>Terras naast een hogere gevel:</b> Technosoft legt daar een <b>sneeuwophoping</b> op, die niet in de trainingsdata zit. Als de ophoping er in Technosoft handmatig uit wordt gehaald, zakt de afwijking van de terrasbalk van ~13% naar ~3%. De rest van het raamwerk verandert nauwelijks.</li>
+    <li><b>Kolommomenten</b> zijn een indicatie (zie hoofdstuk 5 en 7).</li>
+  </ul>
+</section>
+
+<section id="indicatie">
+  <h2><span class="nr">9</span>Vuistregels in de invoer</h2>
+  <p>De app geeft bij elke balk en kolom een <b>indicatie</b>, geen voorschrift: je moet vrij de designspace kunnen verkennen. Ligt een maat onder de indicatie, dan wordt die oranje. De regels zijn gangbare vuistregels voor betonnen raamwerken en gelden voor een veranderlijke belasting tot 4 kN/m&sup2;. Bij categorie C (5 kN/m&sup2;) geeft de app daarom een melding.</p>
+  <table class="klein">
+    <tr><th>Onderdeel</th><th>Vuistregel</th><th>Toelichting</th></tr>
+    <tr><td>Balkhoogte, gevelbeuk</td><td>h = L/12,5</td><td>1-zijdig ingeklemd: eerste en laatste beuk van een balklaag</td></tr>
+    <tr><td>Balkhoogte, binnenbeuk</td><td>h = L/15</td><td>2-zijdig ingeklemd (doorgaand)</td></tr>
+    <tr><td>Balkbreedte</td><td>b = h/3 &hellip; 3h/4</td><td>van de gekozen balkhoogte</td></tr>
+    <tr><td>Kolom</td><td>A = (0,7 &agrave; 0,9) &middot; N<sub>d</sub> / f<sub>cd</sub></td><td>f<sub>cd</sub> = 20 N/mm&sup2; (C30/37); de wapening draagt mee</td></tr>
+  </table>
+  <div class="formule">N<sub>d</sub> &asymp; &Sigma; over gedragen lagen ( q<sub>Ed</sub> &middot; (L<sub>links</sub> + L<sub>rechts</sub>)/2 ) + 1,2 &middot; kolomgewicht,&nbsp;&nbsp;&nbsp; q<sub>Ed</sub> = 1,2&middot;g&middot;b + 1,5&middot;q&middot;b
+    <small>Een balklaag heeft in de app &eacute;&eacute;n doorsnede, dus de grootste indicatie van gevel- en binnenbeuken geldt voor de hele laag. Voor de kolom wordt de zwaarste kolom van de verdieping genomen. In de resultatentabel staat &nu; = N / (A&middot;f<sub>cd</sub>); oranje als &nu; &gt; 1/0,7 &asymp; 1,43, dus als de kolom kleiner is dan de vuistregel.</small></div>
+</section>
+
+<p class="sub" style="margin:10px 0 30px">De rekenkern in de app (JavaScript) is getoetst tegen de Python-implementatie waarmee alle validaties zijn gedaan: op 41 raamwerken is het grootste verschil 3&middot;10<sup>&minus;12</sup>. <a href="raamwerk_app.html">Terug naar de app &rarr;</a></p>
+</main>
+<footer><div class="wrap">
+  <div class="logos"><img src="{{LOGO_PIETERS_WIT}}" alt="Pieters Bouwtechniek"><img src="{{LOGO_TUE_WIT}}" alt="TU/e"></div>
+  <!-- Uitleg bij de raamwerk-app, gebouwd {{DATUM}} met maak_raamwerk_app.py. -->
+</div></footer>
+</body>
+</html>
