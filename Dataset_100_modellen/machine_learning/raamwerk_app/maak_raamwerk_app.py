@@ -13,6 +13,7 @@ from pathlib import Path
 import joblib
 
 HERE = Path(__file__).resolve().parent
+SITE = HERE.parents[2]  # hoofdmap repo: GitHub Pages opent daar index.html
 sys.path.insert(0, str(HERE.parent))
 import koppel_nieuwe_netwerken_20261209 as nw
 
@@ -57,6 +58,10 @@ def main():
         assert html.count(key) == 1, key
         html = html.replace(key, value)
     (HERE / 'raamwerk_app.html').write_text(logos(html), encoding='utf-8')
+    # publicatiekopie voor GitHub Pages: app als index.html, uitleg linkt terug naar ./
+    (SITE / 'index.html').write_text(logos(html), encoding='utf-8')
+    uitleg = (HERE / 'uitleg.html').read_text(encoding='utf-8')
+    (SITE / 'uitleg.html').write_text(uitleg.replace('href="raamwerk_app.html"', 'href="./"'), encoding='utf-8')
     print('geschreven:', HERE / 'raamwerk_app.html', f'{len(html) / 1e3:.0f} kB')
 
 
